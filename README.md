@@ -9,6 +9,9 @@
 
 | Zenodo file | Size (bytes) | md5 | Version |
 | --- | --- | --- | --- |
+| `prime_producing_sieves_2d.pdf` | 708484 | `d5ec70e3b6816c1fd65665eee48bb627` | `v1.1.0` |
+| `prime_producing_sieves_2d.tex` | 106512 | `a8aea664f60d121907c614e7460f97e4` | `v1.1.0` |
+| `prime_producing_sieves_2d_v1.1.0.zip` | 708478 | `3f6d197eb55a8e1a2a0ab676bad17a00` | `v1.1.0` (`git archive` of `d99390e`) |
 | `prime_producing_sieves_2d.pdf` | 698291 | `2950e4ff0b6318aa74b747636afd380d` | `v1.0.0` |
 | `prime_producing_sieves_2d.tex` | 101704 | `5a52be2cd17c2001303999216ffd4ee8` | `v1.0.0` |
 | `prime_producing_sieves_2d_v1.0.0.zip` | 692175 | `6a882731bcfe8932af80ecd77c5524bc` | `v1.0.0` (`git archive` of [`c777c181cca8`](https://github.com/LeonardoArzeno/prime-producing-sieves-2d/tree/c777c181cca888f06b76b3791808c4c98d723a96)) |
