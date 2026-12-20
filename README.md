@@ -5,12 +5,13 @@
 **Preprint:** [`paper/prime_producing_sieves_2d.pdf`](paper/prime_producing_sieves_2d.pdf) (23 pages; LaTeX source [`paper/prime_producing_sieves_2d.tex`](paper/prime_producing_sieves_2d.tex))  
 **MSC 2020:** Primary 11N35, 11N05; Secondary 11N36, 11P32
 
-**Zenodo:** all versions [10.5281/zenodo.25437820](https://doi.org/10.5281/zenodo.25437820) · version `v1.1.0` [10.5281/zenodo.25453177](https://doi.org/10.5281/zenodo.25453177) ([record](https://zenodo.org/records/25453177)) · version `v1.0.0` [10.5281/zenodo.25437821](https://doi.org/10.5281/zenodo.25437821) ([record](https://zenodo.org/records/25437821)).
+**Zenodo:** all versions [10.5281/zenodo.25437820](https://doi.org/10.5281/zenodo.25437820) · version `v1.1.1` [10.5281/zenodo.25455846](https://doi.org/10.5281/zenodo.25455846) ([record](https://zenodo.org/records/25455846)) · version `v1.1.0` [10.5281/zenodo.25453177](https://doi.org/10.5281/zenodo.25453177) · version `v1.0.0` [10.5281/zenodo.25437821](https://doi.org/10.5281/zenodo.25437821).
 
 | Zenodo file | Size (bytes) | md5 | Version |
 | --- | --- | --- | --- |
 | `prime_producing_sieves_2d.pdf` | 710563 | `b59b84797640cca3cd3fab46dd4eea4c` | `v1.1.1` |
 | `prime_producing_sieves_2d.tex` | 106716 | `7ef2451faae6bd166bbe453290aae25f` | `v1.1.1` |
+| `prime_producing_sieves_2d_v1.1.1.zip` | 709933 | `415641f11e91bcac1c66e821dbea6af2` | `v1.1.1` (`git archive` of `1de0fce`) |
 | `prime_producing_sieves_2d.pdf` | 708484 | `d5ec70e3b6816c1fd65665eee48bb627` | `v1.1.0` |
 | `prime_producing_sieves_2d.tex` | 106512 | `a8aea664f60d121907c614e7460f97e4` | `v1.1.0` |
 | `prime_producing_sieves_2d_v1.1.0.zip` | 708478 | `3f6d197eb55a8e1a2a0ab676bad17a00` | `v1.1.0` (`git archive` of `d99390e`) |
