@@ -1,7 +1,7 @@
 # Optimal Two-Dimensional Prime-Producing Sieves on Balanced Products
 
 **Author:** Leonardo Arzeno ([ORCID: 0009-0006-0536-4673](https://orcid.org/0009-0006-0536-4673))  
-**Version:** `v1.0.0` (December 20, 2026)  
+**Version:** `v1.1.0` (December 20, 2026)  
 **Preprint:** [`paper/prime_producing_sieves_2d.pdf`](paper/prime_producing_sieves_2d.pdf) (22 pages; LaTeX source [`paper/prime_producing_sieves_2d.tex`](paper/prime_producing_sieves_2d.tex))  
 **MSC 2020:** Primary 11N35, 11N05; Secondary 11N36, 11P32
 
@@ -25,7 +25,7 @@ This repository accompanies the preprint *"Optimal Two-Dimensional Prime-Produci
 
 2. **Sparse failure of unrestricted Type II and exact shifted-divisor upgrade on $\{X^2 - 1\}$ (Proposition 1.1, Theorem 1.2, Proposition 2.5):** Unrestricted $(\mathrm{II}_{\theta, L})$ for arbitrary divisor-bounded coefficients is proved *false* on sparse sets of cardinality $x^{1-c}$ when $L < c$ (in particular $\{X^2 - 1\}$, $c = 1/2$, consistent with Ford–Maynard §2.4, Footnote 2). Formulating the reduction precisely in terms of the *structured* bilinear hypothesis $(\mathrm{II}^{\mathrm{struct}}_{\theta, L})$ (with logarithmic twist height $|t| \le (\log x)^{C_2}$ and smoothed Mellin separation from Ford–Maynard Lemma 7.10) and constructing a diagonal-band comparison sequence $b_{u,v}$ on $|v - u| \le Y/(\log Y)^{C_1}$, we prove that the shifted divisor input $(\mathrm{D}_\theta)$ holds *unconditionally* on $\{X^2 - 1\}$ for every $\theta < 1/7$ (covering $0 < \theta \le L/2 < 1/8$) with an explicit matching degree-2 main-term polynomial $P_{d_1, d_2}(\log t)$ and power-saving error term. Under $(\mathrm{II}^{\mathrm{struct}}_{\theta, L})$, the 2-term univariate weight $H_\tau(n)$ eliminates the deficit $I_{\mathrm{2D}}(\theta, L)$ completely and gives the exact asymptotic.
 
-3. **Bilinear obstruction diagnostic (Proposition 1.3):** Isolates the $L^2$ variance $V(Y; N)$ of dilated twin primes $(q, qn + 2)$ ($n$ odd), the exact dilation operator norm $\|T_{Q,N}\|^2 \sim Q \log Q$ ($Q \ge 2N$), and parity saturation under Selberg's upper bound sieve.
+3. **Bilinear obstruction diagnostic (Proposition 1.3, strengthened in `v1.1.0`):** Isolates the $L^2$ variance $V(Y; N)$ of dilated twin primes $(q, qn + 2)$ ($n$ odd), the exact dilation operator norm $\|T_{Q,N}\|^2 \sim Q \log Q$ ($Q \ge 2N$), support-restricted Bessel sharpening on $\mathcal{E}_{Q,N}$ (cutting a full $\log Q$ factor, `179.29 -> 4.64` at $Y=120{,}000$), Vaughan Type II identification with the four-rough-variable determinant-$2$ second locus $ab - qp_0 = 2$, and parity saturation under Selberg's upper bound sieve.
 
 > **Scope and transparency:** This work is strictly a sieve-theoretic and conditional reduction result and makes no unconditional claim toward the Twin Prime Conjecture. The proofs, numerical verification scripts, and manuscript text were developed with AI assistance and have not yet undergone independent human refereeing.
 
@@ -42,6 +42,7 @@ All numerical checks and tables in Section 6 are self-contained inside `scripts/
 | `analise_conicas_e_visiveis.py` | Dilated twin variance $V(Y; N)$ and dilation operator norm $\|T_{Q,N}\|^2$ | `analise_conicas_e_visiveis_saida.txt` |
 | `verifica_primal_e_reducao_2d.py` | Linnik identities (Lem. 4.1), exponential kernel (Lem. 4.2), primal convergence, Case A/B partition & $\mu_{\le Z}\tau$ splitting (Table 2) | `verifica_primal_e_reducao_2d_saida.txt` |
 | `verifica_faixa_e_polinomio_v3.py` | Diagonal-band comparison sequence $b_{u,v}$ on $\mathcal{B}_{H_0}(2000, 0.5)$ and explicit polynomial $2\int_1^T P_{d_1,d_2}(\log t)\,dt$ at $T = 200{,}000$ | `verifica_faixa_e_polinomio_v3_saida.txt` |
+| `verifica_suporte_vaughan_TQN.py` | Support-restricted Bessel sharpening on $\mathcal{E}_{Q,N}$, sub-Poisson $V_{\mathrm{off}} < 0$, and structured linear sum $L(t)$ at $Y = 120{,}000$ (`v1.1.0`) | `verifica_suporte_vaughan_TQN_saida.txt` |
 
 ### Running the scripts
 
