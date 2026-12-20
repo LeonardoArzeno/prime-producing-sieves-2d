@@ -5,7 +5,7 @@
 **Preprint:** [`paper/prime_producing_sieves_2d.pdf`](paper/prime_producing_sieves_2d.pdf) (22 pages; LaTeX source [`paper/prime_producing_sieves_2d.tex`](paper/prime_producing_sieves_2d.tex))  
 **MSC 2020:** Primary 11N35, 11N05; Secondary 11N36, 11P32
 
-**Zenodo:** all versions [10.5281/zenodo.25437820](https://doi.org/10.5281/zenodo.25437820) · version `v1.0.0` [10.5281/zenodo.25437821](https://doi.org/10.5281/zenodo.25437821) ([record](https://zenodo.org/records/25437821)).
+**Zenodo:** all versions [10.5281/zenodo.25437820](https://doi.org/10.5281/zenodo.25437820) · version `v1.1.0` [10.5281/zenodo.25453177](https://doi.org/10.5281/zenodo.25453177) ([record](https://zenodo.org/records/25453177)) · version `v1.0.0` [10.5281/zenodo.25437821](https://doi.org/10.5281/zenodo.25437821) ([record](https://zenodo.org/records/25437821)).
 
 | Zenodo file | Size (bytes) | md5 | Version |
 | --- | --- | --- | --- |
