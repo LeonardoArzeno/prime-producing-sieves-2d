@@ -1,0 +1,48 @@
+﻿================================================================================
+PARTE 1: INTERVALO CURTO X in (Y, (1+delta)Y] E DECOMPOSICAO DE sum_H_vis
+================================================================================
+
+  theta=0.1000, L=0.2000 (Z_th=11.49, Z_L=131.95, Z_q=458.26):
+    Gemeos=93, sum_H_inv=81 (0.8710 vs teorico 0.8356), violacoes=0
+    Tipo I (sum_H_tot)=-2855, Tipo II visivel (sum_H_vis)=-2936, diff=81
+    Sub-classe visivel p0*q*p (sem peq, 1 primo em [Z_th,Z_L], 2 > Z_q): cnt=152, sum_H=152 (1.63x gemeos)
+      vis (s=2, v=1, mid=0, big=2, H=-1): cnt=  275, sum_H=   -275
+      vis (s=2, v=0, mid=0, big=2, H=-1): cnt=  222, sum_H=   -222
+      vis (s=3, v=0, mid=0, big=2, H=-2): cnt=   80, sum_H=   -160
+      vis (s=0, v=1, mid=0, big=2, H=+1): cnt=  152, sum_H=   +152
+      vis (s=5, v=0, mid=0, big=2, H=-1): cnt=  123, sum_H=   -123
+      vis (s=6, v=0, mid=0, big=2, H=-1): cnt=  119, sum_H=   -119
+
+  theta=0.0500, L=0.2000 (Z_th=3.39, Z_L=131.95, Z_q=458.26):
+    Gemeos=93, sum_H_inv=89 (0.9570 vs teorico 0.9189), violacoes=0
+    Tipo I (sum_H_tot)=-1026, Tipo II visivel (sum_H_vis)=-1115, diff=89
+    Sub-classe visivel p0*q*p (sem peq, 1 primo em [Z_th,Z_L], 2 > Z_q): cnt=258, sum_H=258 (2.77x gemeos)
+      vis (s=0, v=2, mid=0, big=2, H=+1): cnt=  329, sum_H=   +329
+      vis (s=0, v=1, mid=0, big=2, H=+1): cnt=  258, sum_H=   +258
+      vis (s=4, v=1, mid=0, big=2, H=-1): cnt=  227, sum_H=   -227
+      vis (s=4, v=2, mid=0, big=2, H=-1): cnt=  196, sum_H=   -196
+      vis (s=5, v=1, mid=0, big=2, H=-1): cnt=  184, sum_H=   -184
+      vis (s=0, v=3, mid=0, big=2, H=+1): cnt=  171, sum_H=   +171
+
+  theta=0.0833, L=0.1687 (Z_th=7.65, Z_L=61.41, Z_q=458.26):
+    Gemeos=93, sum_H_inv=74 (0.7957 vs teorico 0.7694), violacoes=0
+    Tipo I (sum_H_tot)=-2095, Tipo II visivel (sum_H_vis)=-2169, diff=74
+    Sub-classe visivel p0*q*p (sem peq, 1 primo em [Z_th,Z_L], 2 > Z_q): cnt=130, sum_H=130 (1.40x gemeos)
+      vis (s=2, v=1, mid=0, big=2, H=-1): cnt=  222, sum_H=   -222
+      vis (s=2, v=0, mid=0, big=2, H=-1): cnt=  161, sum_H=   -161
+      vis (s=5, v=0, mid=0, big=2, H=-1): cnt=  140, sum_H=   -140
+      vis (s=0, v=1, mid=0, big=2, H=+1): cnt=  130, sum_H=   +130
+      vis (s=5, v=1, mid=0, big=2, H=-1): cnt=  126, sum_H=   -126
+      vis (s=6, v=0, mid=0, big=2, H=-1): cnt=  116, sum_H=   -116
+
+================================================================================
+PARTE 2: DIAGONAL DE CAUCHY-SCHWARZ (m fora vs n fora) E VARIANCIA L^2 DE (q, qn+2) (Q2)
+================================================================================
+  2*C2 = 1.320324
+  N=Y^0.15 (~6)    N=  6 Q=16666 (#ns=  3): real/main=0.9486  err2/main2=0.00385  err2/Poisson=0.598  [diag_m/alvo_N=16666.7x FALHA | diag_n/alvo_M=0.00006x OK]
+  N=Y^0.20 (~10)   N= 10 Q=10000 (#ns=  5): real/main=0.9690  err2/main2=0.00948  err2/Poisson=1.018  [diag_m/alvo_N=10000.0x FALHA | diag_n/alvo_M=0.00010x OK]
+  N=Y^0.25 (~18)   N= 18 Q= 5555 (#ns=  9): real/main=1.0323  err2/main2=0.00845  err2/Poisson=0.537  [diag_m/alvo_N= 5555.6x FALHA | diag_n/alvo_M=0.00018x OK]
+  N=Y^0.30 (~32)   N= 32 Q= 3125 (#ns= 16): real/main=0.9956  err2/main2=0.01342  err2/Poisson=0.545  [diag_m/alvo_N= 3125.0x FALHA | diag_n/alvo_M=0.00032x OK]
+  N=Y^0.35 (~56)   N= 56 Q= 1785 (#ns= 28): real/main=1.0146  err2/main2=0.02659  err2/Poisson=0.658  [diag_m/alvo_N= 1785.7x FALHA | diag_n/alvo_M=0.00056x OK]
+  N=Y^0.40 (~100)  N=100 Q= 1000 (#ns= 50): real/main=0.9658  err2/main2=0.02982  err2/Poisson=0.436  [diag_m/alvo_N= 1000.0x FALHA | diag_n/alvo_M=0.00100x OK]
+  N=Y^0.50 (~316)  N=316 Q=  316 (#ns=158): real/main=1.0204  err2/main2=0.09578  err2/Poisson=0.527  [diag_m/alvo_N=  316.5x FALHA | diag_n/alvo_M=0.00316x OK]

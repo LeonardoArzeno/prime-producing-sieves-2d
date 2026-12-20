@@ -1,0 +1,929 @@
+\documentclass[11pt]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[margin=0.95in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+\emergencystretch=3em
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\SG}{\mathfrak{S}}
+\newcommand{\Maj}{\mathfrak{M}}
+\newcommand{\Min}{\mathfrak{m}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\B}{\mathcal{B}}
+
+\begin{document}
+
+\title[2D Prime-Producing Sieves on Balanced Products]{Optimal Two-Dimensional Prime-Producing Sieves on Balanced Products, Shifted-Divisor Asymptotics, and the Bilinear Obstruction on \texorpdfstring{$\{X^2 - 1\}$}{\{X\textasciicircum 2 - 1\}}}
+
+\author{Leonardo Arzeno}
+\thanks{ORCID: \texttt{0009-0006-0536-4673}. Accompanying self-contained numerical verification scripts (\texttt{q1\_fm\_bivariado.py}, \texttt{q1b\_cota\_inferior.py}, \texttt{q1b\_dual\_e\_controles.py}, \texttt{verifica\_teorema\_continuo\_2d.py}, \texttt{analise\_conicas\_e\_visiveis.py}, \texttt{verifica\_primal\_e\_reducao\_2d.py}, and \texttt{verifica\_faixa\_e\_polinomio\_v3.py}) are archived alongside this preprint in \texttt{scripts/}.}
+
+\date{December 19, 2026}
+
+\subjclass[2020]{Primary 11N35, 11N05; Secondary 11N36, 11P32}
+\keywords{Prime-producing sieves, Type~I and Type~II sums, balanced products, shifted divisor convolutions, parity barrier, dilated twin primes}
+
+\begin{abstract}
+We extend the prime-producing sieve framework of Ford and Maynard (arXiv:2407.14368, 2024) to two-dimensional sequences supported on balanced products $n = uv$ with $u, v \in (Y, (1+\delta)Y]$ ($x = Y^2$), Type~I level $\gamma = 1/2$ ($d \le x^{1/2}$), and Type~II range $[x^\theta, x^L]$ in the regime $1/6 < L < 1/4$ and $0 < \theta \le L/2$.
+
+In sharp contrast to the one-dimensional setting at $\gamma = 1/2$---where Ford and Maynard's Theorem~2.4 establishes a jump discontinuity $C^-(P_\varepsilon) = 0$ on all of $\mathcal{A}_2^*$ (restored for bounded sequences by Theorem~2.5 only at $\theta = 0$), and where their $G_1$ sieve domain collapses to $\{\emptyset\}$ in the $\theta > 0$ family of~\cite[p.~36]{FM2024}---we prove that the balanced-product constraint $\max_i x_i \le 1/2$ keeps the entire optimal dual sieve inside $G_1$ ($G_2 = \emptyset$) and determines the exact continuum constant for both general and divisor-bounded dense balanced sequences:
+\begin{align*}
+  C^-_{\mathrm{2D}}(\theta, L - \theta)
+  &\;=\;
+  C^-_{\mathrm{bd,2D}}(\theta, L - \theta)
+  \;=\;
+  1 - I_{\mathrm{2D}}(\theta, L) \;>\; 0, \\
+  I_{\mathrm{2D}}(\theta, L)
+  &\;:=\;
+  \iint_{\substack{2L \le a,\,b \le 1/2 \\ a + b > 1 - 2\theta}}
+  \frac{da\,db}{a(1-a)\,b(1-b)}.
+\end{align*}
+In particular, $I_{\mathrm{2D}}(\theta, L) = 32\theta^2 + \frac{512}{3}\theta^4 + O(\theta^6)$ smoothly as $\theta \to 0^+$ (whenever $L + \theta \le 1/4$), and $C^-_{\mathrm{2D}}(0.10, 0.10) = 1 - (\ln\frac{3}{2})^2 = 0.835598\ldots$. The lower bound is achieved by an explicit $3$-term \emph{univariate} sieve weight $H_3(n)$ using only structured bilinear coefficients (showing that bivariate Type~I information $d_1 \mid u,\, d_2 \mid v$ yields no gain over univariate Type~I information $d \mid uv$ in this range), while the matching upper bound is proved by an explicit bounded primal sequence on dense balanced products constructed via an exponential smooth-prime kernel $\chi(s) = 1 - e^{-s}$, whose Laplace transform yields closed-form densities $\omega_\chi \equiv 1$, $\rho_\chi(t) = e^{-t}$, and $\Phi_\chi \equiv 1$ without Volterra equations or overshoot.
+
+For sparse sets $J$ of cardinality $x^{1-c}$ with $c > L$---in particular $\{X^2 - 1\}$ ($c = 1/2$)---we note that \emph{unrestricted} Type~II estimates for arbitrary divisor-bounded coefficients are \emph{false}, not merely open. Formulating the reduction precisely in terms of the \emph{structured} Type~II hypothesis $(\mathrm{II}^{\mathrm{struct}}_{\theta, L})$ actually invoked by the smoothed Perron/Buchstab decomposition of visibles, and constructing an explicit diagonal-band comparison sequence $b_{u,v}$ matching both the joint $p$-adic distribution (to all prime-power orders) and the archimedean profile of $(X-1, X+1)$, we prove that the shifted divisor input $(\mathrm{D}_\theta)$ holds \emph{unconditionally} on $\{X^2 - 1\}$ with an explicit matching degree-$2$ main-term polynomial and a power-saving error term for every $\theta < 1/7$ (covering $0 < \theta \le L/2 < 1/8$). Combining $(\mathrm{D}_\theta)$ with $(\mathrm{II}^{\mathrm{struct}}_{\theta, L})$ via a $2$-term univariate weight $H_\tau(n)$ eliminates the deficit $I_{\mathrm{2D}}(\theta, L)$ completely and upgrades the lower bound to the full Hardy--Littlewood asymptotic. We conclude with a diagnostic of the structured bilinear obstruction on $\{X^2 - 1\}$, isolating the $L^2$ variance $V(Y; N)$ of dilated twin primes $(q, qn+2)$ ($n$ odd), its elementary Bessel/operator-norm bound when $Q \ge 2N$, and its parity saturation under Selberg's upper bound sieve. This paper is strictly a sieve-theoretic and reduction result and makes no unconditional claim toward the Twin Prime Conjecture.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}\label{sec:intro}
+
+\subsection{Background in sieve theory}
+Classical sieve theory---developed by Selberg~\cite{Selberg1950}, Jurkat--Richert, Bombieri~\cite{Bombieri1976}, and Iwaniec (see~\cite{FI2010})---precisely determines what can be deduced about primes and almost-primes from \emph{Type~I} (arithmetic progression) information of level of distribution $\gamma$ alone. For pure Type~I sieves of dimension $\kappa$, the Buchstab delay-differential functions $F_\kappa(s), f_\kappa(s)$ govern the optimal bounds, Selberg's parity barrier prevents lower bounds on primes ($C^- = 0$ for every $\gamma < 1$), and passing from dimension $\kappa = 1$ to $\kappa = 2$ sharply degrades the sifting threshold (from $\beta_1 = 2$ to $\beta_2 \approx 4.2664$).
+
+To produce primes, analytic number theory combines Type~I estimates with \emph{Type~II} (bilinear) estimates on a divisor range $[x^\theta, x^{\theta+\nu}]$. Until recently, deriving prime lower bounds outside the asymptotic (Vaughan / Heath-Brown) region relied on iterative Buchstab decompositions in Harman's sieve~\cite{Harman2007}. In a landmark work, Ford and Maynard~\cite{FM2024} introduced a non-iterative general framework determining optimal upper and lower constants $C^\pm(\gamma, \theta, \nu)$ for primes in a single non-negative sequence $(a_n)_{x/2 < n \le x}$ (sieve dimension $\kappa = 1$), proving exact closed-form constants in two prominent one-dimensional families (Theorems~2.6 and~2.7 of~\cite{FM2024}), establishing unexpected jump discontinuities in $C^\pm$ (Theorems~2.3 and~2.4), and flagging extensions to additional arithmetic structure as open problems (\cite[\S 4.6]{FM2024}). Recent follow-up works in 2025--2026 have applied the one-dimensional framework to Diophantine approximation~\cite{Li2025} and developed rigorous polytope integration for sieve integrals~\cite{DM2026}.
+
+In one dimension at Type~I level $\gamma = 1/2$, Ford and Maynard uncovered a delicate threshold behavior:
+\begin{itemize}
+\item At $\theta = 0$ (the family arising in Duke--Friedlander--Iwaniec~\cite{DFI1995} and Sarnak--Ubis), Theorem~2.7 of~\cite{FM2024} yields positivity $C^-(1/2, 0, \nu) > 0$ for $\nu \ge 0.1663$ (with $C^-(1/2, 0, 1/5) = 0.362\ldots$) and an asymptotic formula ($C^\pm = 1$) for $\nu \ge 1/3$.
+\item Theorem~2.4 of~\cite{FM2024} proves the jump discontinuity $C^-(P_\varepsilon) = 0$ at \emph{every} point $P \in \mathcal{A}_2^*$ (covering both $\theta = 0,\, 1/3 \le \nu < 1/2$ and $0 \le \theta \le 1/3,\, \theta + \nu = 1/2$). For divisor-bounded sequences, Theorem~2.5 restores $C^-_{\mathrm{bd}}(P_\varepsilon; \varrho) = 1 + O_\varrho(\varepsilon)$ at $\theta = 0$, whereas for the $\theta > 0$ family $(\gamma, 2\delta, \frac{1}{2} - 3\delta)$ near $\gamma = 1/2$ examined on~\cite[p.~36]{FM2024}, their sieve domain $G_1$ collapses to $\{\emptyset\}$ so Theorem~7.3 produces no lower bound at all (consistent with our 1D numerical controls at $\gamma = 1/2,\, \theta = 0.10,\, \theta+\nu = 0.40$ in Section~\ref{sec:numerics}).
+\end{itemize}
+
+The purpose of this paper is to analyze the canonical two-dimensional counterpart of the Ford--Maynard framework: sequences supported on \emph{balanced products} $n = uv$ with $u, v \in (Y, (1+\delta)Y]$ ($x = Y^2$), Type~I level $\gamma = 1/2$ ($d \le Y = x^{1/2}$), and Type~II range $[x^\theta, x^L]$ with $1/6 < L < 1/4$ and $0 < \theta \le L/2$. Surprisingly, the classical intuition that $\kappa = 2$ is harder than $\kappa = 1$ reverses completely on the sieve side: because each factor $u, v \sim x^{1/2}$ forces every composite half to possess a prime factor $\le x^{1/4}$ (rather than $\le x^{1/2}$), an exponent window of width $1/4$ opens inside the Type~I level $\gamma = 1/2$. As a result, $G_1$ survives completely ($G_2 = \emptyset$), the optimal bivariate sieve collapses to a $3$-term \emph{univariate} weight, the exact continuum constant $C^-_{\mathrm{2D}}(\theta, L-\theta) = 1 - I_{\mathrm{2D}}(\theta, L)$ stays strictly positive and varies quadratically as $\theta \to 0^+$, and an unconditionally available shifted divisor convolution on $\{X^2 - 1\}$ closes the entire deficit to an exact asymptotic $C^- = C^+ = 1$ under the structured Type~II hypothesis $(\mathrm{II}^{\mathrm{struct}}_{\theta, L})$.
+
+\subsection{Setup and hypotheses}\label{sec:setup}
+Let $Y$ be a large real parameter, set $x := Y^2$, and let $\delta \in (0, 1]$ (for Theorem~\ref{thm:main} any $\delta \le 1$ works upon working on $(x, (1+\delta)^2 x]$; for Theorem~\ref{thm:tau} we take $\delta = (\log Y)^{-C}$ with $C$ large). Define the set of balanced coprime pairs
+\[
+  \B(Y, \delta)
+  \;:=\;
+  \big\{(u, v) \in \N^2 \;:\; Y < u, v \le (1+\delta)Y,\;\; \gcd(u, v) = 1\big\}.
+\]
+We consider non-negative sequences $(a_{u,v})$ and comparison sequences $(b_{u,v})$ supported on $\B(Y, \delta)$, normalized so that $\sum_{(u,v) \in \B(Y,\delta)} b_{u,v} \asymp \delta^2 Y^2$ (or $\sum_{X \in (Y, (1+\delta)Y]} b_{X-1, X+1} \asymp \delta Y$ in the sparse case $v = u + 2$), and put $w_{u,v} := a_{u,v} - b_{u,v}$ and $w_n := \sum_{uv = n,\,(u,v) \in \B(Y,\delta)} w_{u,v}$. Let $X_{\mathrm{tot}} := \sum_{(u,v)\in \B(Y,\delta)} b_{u,v}$ denote the total mass (so $X_{\mathrm{tot}} \asymp \delta^2 x$ for dense balanced pairs and $X_{\mathrm{tot}} \asymp \delta Y$ for $\{X^2 - 1\}$).
+
+Fix parameters $\theta, L$ satisfying
+\begin{equation}\label{eq:param-range}
+  \frac{1}{6} < L < \frac{1}{4}, \qquad 0 < \theta \le \frac{L}{2}, \qquad \nu := L - \theta.
+\end{equation}
+For a large parameter $B > 0$ and $\varpi \ge 1$, we impose the natural two-dimensional analogues of Ford--Maynard's hypotheses~\cite[(I), (II), (w), (b.1)--(b.2)]{FM2024}:
+\begin{itemize}
+\item \textbf{Type~I at $\gamma = 1/2$, univariate $(\mathrm{I}^{\mathrm{univ}}_{1/2})$:}
+\begin{equation}\label{eq:TI-univ}
+  \sum_{d \le x^{1/2}} \tau^B(d) \max_{I} \left|\sum_{\substack{uv \in I \\ d \mid uv}} w_{u,v}\right|
+  \;\le\; \frac{X_{\mathrm{tot}}}{(\log x)^B},
+\end{equation}
+and its stronger \textbf{bivariate} form $(\mathrm{I}^{\mathrm{biv}}_{1/2})$, where $d \mid uv$ is refined to $d_1 \mid u,\, d_2 \mid v$ with $d_1 d_2 \le x^{1/2}$ (and intervals $I_1, I_2$ for $u, v$).
+\item \textbf{Unrestricted Type~II on $[x^\theta, x^L]$ $(\mathrm{II}_{\theta, L})$:} for all complex sequences $\xi_m, \kappa_k$ with $|\xi_m| \le \tau^B(m)$ and $|\kappa_k| \le \tau^B(k)$,
+\begin{equation}\label{eq:TII}
+  \left|\sum_{\substack{x^\theta < m \le x^L \\ m k = uv,\; (u,v) \in \B(Y,\delta)}} \xi_m \kappa_k\, w_{u,v}\right|
+  \;\le\; \frac{X_{\mathrm{tot}}}{(\log x)^B}.
+\end{equation}
+\item \textbf{Structured Type~II on $[x^\theta, x^L]$ $(\mathrm{II}^{\mathrm{struct}}_{\theta, L})$:} the estimate~\eqref{eq:TII} restricted to the explicit class of \emph{structured} coefficient pairs $(\xi_m, \kappa_k)$ arising from our smoothed Perron/Buchstab decomposition of visibles in Section~\ref{sec:visibles} (cf.~\cite[p.~3, Footnote~1]{FM2024}), with logarithmic twist height $|t| \le T := (\log x)^{C_2}$ ($C_2$ sufficiently large in terms of $B, \varpi, \theta$), namely:
+  \begin{enumerate}
+  \item[(i)] \emph{Prime-product class (Case~B):} $\xi_m = \sum_{m = p_1\cdots p_r} \prod_{j=1}^r \ind_{p_j \text{ prime}}\,p_j^{it_j}$ and $\kappa_k = \sum_{k = q_1\cdots q_s} \prod_{j=1}^s \ind_{q_j \text{ prime}}\,q_j^{i t'_j}$ with $r + s \le \lfloor 1/\theta \rfloor$, $p_j, q_j \ge x^\theta$, and $|t_j|, |t'_j| \le (\log x)^{C_2}$;
+  \item[(ii)] \emph{Smooth-block class (Case~A):} $\xi_m$ and $\kappa_k$ are Dirichlet convolutions of at most $\lfloor 6/\theta \rfloor + 5$ functions of the form $\beta(e) = f(e)\,\ind_{e \in I}(P^-(e) \pm \frac{1}{2})^{it_1} P^+(e)^{it_2} e^{it_3}$ with $f \in \{1, \mu, \tau, \ind_{(\cdot, e_0)=1}\mu\tau\}$ ($e_0 \le (\log x)^C$), $|t_1|, |t_2|, |t_3| \le (\log x)^{C_2}$, $I \subseteq [1, x^\theta]$ a canonical blocking interval of~\cite[(7.10)--(7.11)]{FM2024}, and (inside $\kappa_k$ only) one rough factor $G_3(n_2)$ or $\tau(n_2)$ supported on $P^-(n_2) \ge x^\theta$.
+  \end{enumerate}
+\item \textbf{Growth and generalized PNT $(\mathrm{W})$:} $\sum_{(u,v)} |w_{u,v}|\tau^2(uv) \le X_{\mathrm{tot}}(\log x)^\varpi$ with $X_{\mathrm{tot}} \ge x^{1/2 - o(1)}$, prime-square pairs ($p^2 \mid uv$ for $p > (\log x)^C$ or $p^a > x^{\theta/2}$, $a \ge 2$) contribute $O(X_{\mathrm{tot}} (\log x)^{-A})$ when weighted by $|w_{u,v}|\tau^2(uv)$, and the comparison sequence $(b_{u,v})$ satisfies the two-dimensional generalized prime number theorem: for any fixed $k_1, k_2 \ge 1$ and convex polytope $U \subseteq [0, 1]^{k_1 + k_2}$,
+\begin{equation}\label{eq:gPNT}
+  \sum_{\substack{u = p_1\cdots p_{k_1},\; v = q_1\cdots q_{k_2} \\ (v(u;Y),\, v(v;Y)) \in U}} b_{u,v}
+  \;=\;
+  \left(\int_U \frac{d\alpha\,d\beta}{\prod \alpha_i \prod \beta_j} + O\!\left(\frac{1}{B}\right)\right)
+  \sum_{p, q} b_{p, q},
+\end{equation}
+where $\sum_{p,q} b_{p,q} \asymp X_{\mathrm{tot}}/(\log Y)^2$ and $v(u; Y) = (\frac{\log p_1}{\log Y}, \dots, \frac{\log p_{k_1}}{\log Y})$.
+\end{itemize}
+
+Let $C^-_{\mathrm{2D}}(\theta, \nu)$ (respectively $C^-_{\mathrm{bd,2D}}(\theta, \nu)$) denote the largest constant $C$ such that
+\[
+  \sum_{p, q} a_{p, q} \;\ge\; (C + o(1)) \sum_{p, q} b_{p, q}
+\]
+holds for all non-negative $(a_{u,v})$ satisfying $(\mathrm{I}^{\mathrm{biv}}_{1/2})$, $(\mathrm{II}_{\theta,L})$, and $(\mathrm{W})$ (respectively with the additional divisor-boundedness constraint $|w_{u,v}| \le \tau(uv)^\varrho$ for fixed $\varrho \ge 1$) as $B \to \infty$ and $x \to \infty$.
+
+\begin{proposition}[Failure of unrestricted $(\mathrm{II}_{\theta, L})$ on sparse sets]\label{prop:sparse-false}
+Let $J \subseteq (x, (1+\delta)^2 x]$ be a sparse subset of cardinality $|J| \ll x^{1-c}$ with $c \in (0, 1)$ (in particular $J = \{X^2 - 1 : Y < X \le (1+\delta)Y,\; 2 \mid X\}$ has $c = 1/2$), let $a_n = \ind_{n \in J}$, and let $b_n \ge 0$ be any comparison sequence on $(x, (1+\delta)^2 x]$ with $\sum b_n = |J|$ satisfying $\max_{k \sim x/M} \sum_{M < m \le 2M} b_{mk} \ll_\varepsilon M x^{-c + \varepsilon}$ for $M = x^\alpha$ (which holds both for dense sequences with $\max_n b_n \ll_\varepsilon |J| x^{-1 + \varepsilon}$ and for the diagonal-band sequence~\eqref{eq:b-def} below). If $0 < \theta < L < c$, then the unrestricted Type~II estimate $(\mathrm{II}_{\theta, L})$ is \emph{false}.
+\end{proposition}
+
+\begin{proof}
+Pick $M = x^\alpha$ with $\theta < \alpha < L < c$, let $\xi_m := \ind_{M < m \le 2M}$, and let $\kappa_k := \ind_{k \in K}$ where $K := \{n/m : n \in J,\; m \mid n,\; M < m \le 2M\}$. Then $|\xi_m|, |\kappa_k| \le 1$, and $|K| \le \sum_{n \in J} \tau(n) \ll_\varepsilon |J| x^\varepsilon$. For every $n \in J$ having a divisor in $(M, 2M]$, the pair $(m, n/m)$ contributes $+1$ to the $a$-sum, so $\sum_{m,k} \xi_m \kappa_k a_{mk} \gg |J| / \log x$ (in fact $\asymp |J|$ on $\{X^2 - 1\}$). By contrast,
+\[
+  \sum_{m, k} \xi_m \kappa_k b_{mk}
+  \;\le\; |K| \cdot \max_{k \sim x/M} \sum_{M < m \le 2M} b_{mk}
+  \;\ll_\varepsilon\; |J|\, x^{\alpha - c + 2\varepsilon}
+  \;=\; o\bigl(|J| / \log x\bigr)
+\]
+since $\alpha < c$. (For the diagonal-band sequence~\eqref{eq:b-def} with $c = 1/2$ and $H_0 = Y/(\log Y)^{C_1}$, any representation $mk = uv$ with $u \sim Y$ and $|v - u| \le H_0$ requires $g := \gcd(u, k) \ge Y/(2M)$; fixing $g \mid k$ and $r = u/g \le 2M$ leaves at most $2 H_0 / (k/g) + 1$ choices of $m' = m/r$, giving $\sum_{m \sim M} B(mk) \ll_\varepsilon x^\varepsilon \sum_{g \mid k} (M/Y + M/H_0) \ll_\varepsilon M x^{-1/2 + 2\varepsilon}$.) Thus the left-hand side of~\eqref{eq:TII} is $\gg |J| / \log x$, violating $(\mathrm{II}_{\theta, L})$.
+\end{proof}
+
+In accordance with Ford--Maynard~\cite[p.~7, Footnote~2]{FM2024}, Proposition~\ref{prop:sparse-false} shows that unrestricted $(\mathrm{II}_{\theta, L})$ is meaningful only for \emph{dense} balanced-product sequences ($c = 0$), whereas any reduction for $\{X^2 - 1\}$ ($c = 1/2$) must use the \emph{structured} bilinear hypothesis $(\mathrm{II}^{\mathrm{struct}}_{\theta, L})$.
+
+\subsection{Explicit diagonal-band comparison sequence for \texorpdfstring{$\{X^2 - 1\}$}{\{X\textasciicircum 2 - 1\}}}\label{sec:comp-seq}
+To match both the $p$-adic distribution and the archimedean (diagonal) geometry of $a_{u,v} := \ind_{v = u + 2,\; 2 \nmid u}$ ($Y < u \le (1+\delta)Y$, $\delta = (\log Y)^{-C}$, mass $X_{\mathrm{tot}} = \frac{1}{2}\delta Y + O(1)$), we concentrate $b_{u,v}$ in a narrow diagonal band $|v - u| \le H_0$ around $v = u$ with
+\[
+  H_0 \;:=\; \frac{Y}{(\log Y)^{C_1}},
+\]
+where $C_1$ is chosen sufficiently large in terms of $C, C_2, B$ ($C_1 > C + 2C_2 + 2^{B+1} + B + 10$). Set $\B_{H_0}(Y, \delta) := \{(u, v) \in \N^2 : Y < u \le (1+\delta)Y,\; |v - u| \le H_0,\; \gcd(u, v) = 1\}$, and define
+\begin{equation}\label{eq:b-def}
+  b_{u, v} \;:=\; \frac{1}{H_0}\,\mathfrak{w}(u, v)\,\ind_{2 \nmid u,\; 2 \nmid v,\; |v - u| \le H_0},
+  \qquad
+  \mathfrak{w}(u, v) \;:=\; C_2\,\ind_{\gcd(u, v) = 1} \prod_{\substack{p \mid uv \\ p > 2}} \frac{p - 1}{p - 2},
+\end{equation}
+where $C_2 := \prod_{p > 2}(1 - (p-1)^{-2})$. Notice that $\mathfrak{w}(u, v) = \prod_{p > 2} \mathfrak{w}_p(u, v)$, where
+\[
+  \mathfrak{w}_p(u, v) \;=\;
+  \begin{cases}
+    0 & \text{if } p \mid u \text{ and } p \mid v, \\
+    (1 - 1/p)^{-1} & \text{if } p \mid uv \text{ (exactly one side)}, \\
+    (1 - 2/p)(1 - 1/p)^{-2} & \text{if } p \nmid uv.
+  \end{cases}
+\]
+This diagonal-band comparison sequence matches $a_{u,v}$ on every required axis:
+\begin{enumerate}
+\item[(i)] \emph{Joint $p$-adic distribution:} at every prime $p \ge 2$, the local $p$-adic distribution of $(\nu_p(u), \nu_p(v))$ under $b_{u,v}$ equals $(1 - 2/p)$ at $(0, 0)$, $p^{-k}(1 - 1/p)$ at $(k, 0)$ and $(0, k)$ ($k \ge 1$), and $0$ at $k_1, k_2 \ge 1$, matching $(u, u+2)$ to all prime-power orders.
+\item[(ii)] \emph{Archimedean profile and logarithmic twists:} since $v = u + O(H_0)$, we have $uv = u^2(1 + O((\log Y)^{-C_1}))$, so for every interval $I \subseteq (Y^2, (1+\delta)^2 Y^2]$ the indicators $\ind_{uv \in I}$ and $\ind_{u^2 - 1 \in I}$ agree outside a boundary collar of relative width $O((\log Y)^{-C_1}) \ll \delta (\log Y)^{-B-2}$. Likewise, for every logarithmic twist $|t| \le (\log x)^{C_2}$ in $(\mathrm{II}^{\mathrm{struct}}_{\theta, L})$, $v^{it} = (u+2)^{it}(1 + O((\log Y)^{C_2 - C_1}))$ agrees across the band.
+\item[(iii)] \emph{Short-interval PNT~\eqref{eq:gPNT}:} since $H_0 = Y / (\log Y)^{C_1}$, de la Vall\'ee Poussin's zero-free region gives unconditionally $\pi(u + H_0) - \pi(u) = H_0/\log Y + O(Y e^{-c\sqrt{\log Y}})$, whence $\sum_{p,q} b_{p,q} = (2C_2 + O((\log Y)^{-B}))\frac{\delta Y}{(\log Y)^2}$ and~\eqref{eq:gPNT} holds for all fixed $(k_1, k_2)$.
+\item[(iv)] \emph{Unconditional univariate Type~I up to $d \le Y^{1 - \varepsilon}$:} for every fixed $\varepsilon > 0$ and $D = Y^{1 - \varepsilon}$, splitting $d = d_1 d_2$ ($\gcd(d_1, d_2) = 1$) gives an $O(\tau(d))$ discrepancy per modulus $d \le D$ on $a_{u,v}$, while expanding $\mathfrak{w}$ (truncated at $Z_1 = Y^{\varepsilon/4}$) gives a $b_{u,v}$-side discrepancy (including the $O(H_0)$ endpoint collar where $\ind_{uv \in I}$ and $\ind_{u(u+2) \in I}$ may differ) of $O\bigl(\frac{\delta Y}{H_0 d_1} + \frac{1}{d_2} + \frac{H_0}{d_1 d_2} + \frac{\delta Y}{d Z_1}\bigr)$ per split $(d_1, d_2)$. Summing with $\tau^B(d)$ over $d \le D = Y^{1-\varepsilon}$ yields $O\bigl((D (\log Y)^{C_1} + \delta Y^{1 - \varepsilon/5} + H_0)(\log Y)^{2^{B+1}}\bigr) \ll_B \delta Y (\log Y)^{-B}$ (since $C_1 > C + 2^{B+1} + B + 10$). Note that Theorem~\ref{thm:tau} requires univariate Type~I only up to $d \le d_s p \le Y^{1/2 + 2\theta} < Y^{3/4} \ll Y^{1 - \varepsilon}$, since $H_\tau(n)$ contains no pair term $pq$.
+\end{enumerate}
+
+\subsection{Main theorems}
+Define the two-dimensional deficit integral
+\begin{equation}\label{eq:I2D-def}
+  I_{\mathrm{2D}}(\theta, L)
+  \;:=\;
+  \iint_{\Delta(\theta, L)} \frac{da\,db}{a(1-a)\,b(1-b)},
+  \qquad
+  \Delta(\theta, L)
+  \;:=\;
+  \big\{(a, b) \in [2L, \tfrac{1}{2}]^2 \;:\; a + b > 1 - 2\theta\big\}.
+\end{equation}
+
+\begin{theorem}[Exact 2D continuum sieve constant and univariate collapse]\label{thm:main}
+For every $(\theta, L)$ satisfying~\eqref{eq:param-range} ($1/6 < L < 1/4$ and $0 < \theta \le L/2$, $\nu = L - \theta$), we have
+\begin{equation}\label{eq:main-eq}
+  C^-_{\mathrm{2D}}(\theta, \nu)
+  \;=\;
+  C^-_{\mathrm{bd,2D}}(\theta, \nu)
+  \;=\;
+  1 - I_{\mathrm{2D}}(\theta, L) \;>\; 0.
+\end{equation}
+Moreover:
+\begin{enumerate}
+\item[(a)] \emph{Univariate collapse:} the optimal lower bound $1 - I_{\mathrm{2D}}(\theta, L)$ requires only the \emph{univariate} Type~I estimate $(\mathrm{I}^{\mathrm{univ}}_{1/2})$ and the \emph{structured} Type~II estimate $(\mathrm{II}^{\mathrm{struct}}_{\theta, L})$, and is achieved by the explicit $3$-term univariate sieve weight $H_3(n)$ in~\eqref{eq:H3-def} (supported entirely in $G_1$ with $G_2 = \emptyset$). In particular, bivariate Type~I information $(\mathrm{I}^{\mathrm{biv}}_{1/2})$ yields zero improvement over $(\mathrm{I}^{\mathrm{univ}}_{1/2})$ throughout~\eqref{eq:param-range}.
+\item[(b)] \emph{Smooth quadratic departure:} whenever $L + \theta \le 1/4$, the deficit $I_{\mathrm{2D}}(\theta, L)$ is independent of $L$ and satisfies
+\begin{equation}\label{eq:quad-exp}
+  I_{\mathrm{2D}}(\theta, L) \;=\; 32\theta^2 + \frac{512}{3}\theta^4 + O(\theta^6) \qquad (\theta \to 0^+),
+\end{equation}
+with no $\theta^3$ term. At the benchmark parameters $(\theta, L) = (0.10, 0.20)$ and $(0.05, 0.20)$ one has $C^-_{\mathrm{2D}}(0.10, 0.10) = 1 - (\ln\frac{3}{2})^2 = 0.835598\ldots$ and $C^-_{\mathrm{2D}}(0.05, 0.15) = 0.918914\ldots$.
+\end{enumerate}
+\end{theorem}
+
+Our second theorem answers a concrete instance of Ford and Maynard's question on incorporating further arithmetic information~\cite[\S 4.6]{FM2024}. Introduce the shifted-divisor input $(\mathrm{D}_\theta)$:
+\begin{equation}\label{eq:D-theta}
+  \left|\sum_{\substack{d_s \le x^\theta \\ d_s \mid P(x^\theta)}} \mu(d_s) \sum_{\substack{(u, v) \in \B(Y,\delta) \\ d_s \mid uv}} w_{u,v}\,\tau(uv)\right|
+  \;\le\; \frac{X_{\mathrm{tot}}}{(\log x)^B},
+\end{equation}
+where $P(z) = \prod_{p < z} p$.
+
+\begin{theorem}[Exact asymptotic upgrade via shifted divisor convolutions]\label{thm:tau}
+Let $(\theta, L)$ satisfy~\eqref{eq:param-range} and take $\delta = (\log Y)^{-C}$ ($C$ sufficiently large).
+\begin{enumerate}
+\item[(a)] If $(a_{u,v}), (b_{u,v})$ on $\B(Y, \delta)$ (or $\B_{H_0}(Y, \delta)$) satisfy univariate Type~I up to $d \le x^{1/4 + \theta}$ (in particular $(\mathrm{I}^{\mathrm{univ}}_{1/2})$ or $d \le Y^{1-\varepsilon}$), the structured Type~II estimate $(\mathrm{II}^{\mathrm{struct}}_{\theta, L})$, $(\mathrm{W})$, and $(\mathrm{D}_\theta)$, then the explicit $2$-term univariate weight $H_\tau(n)$ in~\eqref{eq:Htau-def} yields the exact asymptotic formula
+\[
+  \sum_{p, q} a_{p, q} \;=\; \big(1 + o(1)\big)\sum_{p, q} b_{p, q}.
+\]
+\item[(b)] For $a_{u,v} = \ind_{v = u + 2,\; 2 \nmid u}$ ($n = X^2 - 1$, $X \in (Y, (1+\delta)Y]$ even) paired with the explicit diagonal-band comparison sequence $b_{u,v}$ in~\eqref{eq:b-def}, both univariate Type~I up to $d \le Y^{1 - \varepsilon}$ and hypothesis $(\mathrm{D}_\theta)$ hold \emph{unconditionally} for every $\theta < 1/7$, covering the entire parameter range $0 < \theta \le L/2 < 1/8$.
+\end{enumerate}
+\end{theorem}
+
+Thus, for $\{X^2 - 1\}$, \emph{no} Type~I estimate beyond the elementary level $d \le Y$, \emph{no} Type~II range extending down to $\theta = 0$, and \emph{no} Type~II range reaching $x^{1/4} = Y^{1/2}$ is required: the \emph{structured} bilinear estimate $(\mathrm{II}^{\mathrm{struct}}_{\theta, L})$ (encoding Hardy--Littlewood-type averages over visible factorizations of $(X-1, X+1)$) for any $L > 1/6$ and $0 < \theta \le L/2$ suffices for the full Hardy--Littlewood twin-prime asymptotic.
+
+To clarify the difficulty of $(\mathrm{II}^{\mathrm{struct}}_{\theta, L})$ on $\{X^2 - 1\}$, let $N = Y^\alpha$ ($\alpha \in [2\theta, 2L] \subset (0, 1/2)$) and $Q = Y/N = Y^{1-\alpha}$, and define the dilated twin-prime count and its $L^2$ variance
+\begin{equation}\label{eq:V-def}
+  R(n) \;:=\; \sum_{Q < q \le 2Q} \Lambda(q)\,\Lambda(qn + 2),
+  \qquad
+  V(Y; N) \;:=\; \sum_{\substack{N < n \le 2N \\ 2 \nmid n}} \big|R(n) - \SG(n)\,Q\big|^2,
+\end{equation}
+where $\SG(n) := 2 C_2 \prod_{p \mid n,\, p > 2} \frac{p-1}{p-2}$ (for odd $n$, and $0$ for even $n$) is the Hardy--Littlewood singular series, so that the squared main term is $V_{\mathrm{main}} := \sum_{N < n \le 2N,\; 2 \nmid n} \SG(n)^2 Q^2 \asymp Y^2 / N$. Let $T_{Q,N} : \ell^2((N, 2N]) \to \ell^2((Y, 4Y])$ denote the prime dilation operator
+\[
+  (T_{Q,N} c)(m) \;:=\; \sum_{\substack{qn = m \\ Q < q \le 2Q \text{ prime}}} (\log q)\,c_n.
+\]
+
+\begin{proposition}[Diagnostic of the bilinear obstruction on $\{X^2 - 1\}$]\label{prop:obstruction}
+Consider $n = X^2 - 1$ for even $X \in (Y, (1+\delta)Y]$ ($x = Y^2$).
+\begin{enumerate}
+\item[(a)] \emph{Duality on the $p_0 q p$ class and Cauchy--Schwarz asymmetry:} For a bilinear sum $\sum_{m n = X^2 - 1} \alpha_m \beta_n$ with short variable $n \sim N = x^\beta = Y^{2\beta}$ ($\beta \in [\theta, L]$) and long variable $m \sim M = x^{1-\beta}$, Cauchy--Schwarz with $m$ outside loses $M / Y = x^{1/2-\beta}$ on the squared diagonal (conic $n_2 X_1^2 - n_1 X_2^2 = n_2 - n_1$). Putting $n$ outside keeps the diagonal $N / Y = x^{\beta - 1/2} \ll 1$ admissible, and by duality on the single visible class $p_0 q p$ ($p_0 \in [x^\theta, x^L]$ odd prime), cancellation in $(\mathrm{II}^{\mathrm{struct}}_{\theta, L})$ with arbitrary $\ell^2$-weights on $p_0$ requires $V(Y; N) = o(V_{\mathrm{main}})$ for $N \in [Y^{2\theta}, Y^{2L}] \subset (1, Y^{1/2})$ (in particular $N \in [Y^{1/6}, Y^{1/3+\varepsilon}]$ near $L = 1/6 + \varepsilon$, $\theta = L/2$).
+\item[(b)] \emph{Unique factorization and trivial Bessel bound:} Whenever $N \le \sqrt{Y/2}$ (so $Q \ge 2N$), unique factorization implies that the columns of $T_{Q,N}$ have pairwise disjoint supports, giving the elementary identity
+\begin{equation}\label{eq:op-norm}
+  \|T_{Q,N}\|_{\ell^2 \to \ell^2}^2 \;=\; \sum_{\substack{Q < q \le 2Q \\ q \text{ prime}}} (\log q)^2 \;=\; (1 + o(1))\,Q \log Q.
+\end{equation}
+Hence even the trivial Bessel bound gives $V_{\Min}(Y; N) \le (1 + o(1))\, V_{\mathrm{main}} \log Q \log Y$ (up to singular-series constants), missing $o(V_{\mathrm{main}})$ only by $\log Q \log Y$ with no power loss.
+\item[(c)] \emph{Pointwise sieve parity saturation:} Applying Selberg's pointwise upper bound sieve to each $R(n)$ strips off the logarithmic loss and gives $V(Y; N) \le (9 + o(1)) V_{\mathrm{main}}$ unconditionally and $V(Y; N) \le (1 + o(1)) V_{\mathrm{main}}$ under the full Elliott--Halberstam conjecture, where the constant $1$ is saturated by Selberg's parity witness ($R(n) \in \{0, 2\SG(n)Q\}$). Moreover, even the first moment $\sum_{n \sim N,\, 2\nmid n} R(n)$ requires primes $p \equiv 2 \pmod q$ at modulus $Q = Y/N \in [Y^{2/3-\varepsilon}, Y^{5/6}]$, exceeding Bombieri--Vinogradov ($1/2$), GRH ($1/2$), Bombieri--Friedlander--Iwaniec ($4/7$), and Maynard ($3/5$).
+\end{enumerate}
+\end{proposition}
+
+\subsection*{Organization}
+Section~\ref{sec:dual} develops the 2D exponent geometry, constructs the univariate dual weights $H_3$ and $H_\tau$, evaluates $I_{\mathrm{2D}}(\theta, L)$, and proves the unconditional shifted-divisor estimate $(\mathrm{D}_\theta)$ for $\theta < 1/7$. Section~\ref{sec:visibles} gives the complete Perron/Buchstab reduction of the visible sums for both $H_3$ and $H_\tau$. Section~\ref{sec:primal} establishes the matching continuous primal upper bound via the exponential kernel $\chi(s) = 1 - e^{-s}$, completing the proof of Theorem~\ref{thm:main}. Section~\ref{sec:obstruction} proves Proposition~\ref{prop:obstruction} and contrasts multiplicative dilations with additive short shifts~\cite{MRT2019}. Section~\ref{sec:numerics} summarizes the numerical verifications against discrete linear programs and real integers $X^2 - 1$.
+
+%==============================================================================
+\section{Dual Sieve Weights \texorpdfstring{$H_3$}{H3} and \texorpdfstring{$H_\tau$}{H\_tau}, Evaluation of \texorpdfstring{$I_{\mathrm{2D}}$}{I\_2D}, and Shifted Convolutions}\label{sec:dual}
+
+Throughout, set $x = Y^2$ and define the side-normalized exponents
+\[
+  \tilde{\theta} := 2\theta, \qquad \tilde{L} := 2L, \qquad
+  \frac{1}{3} < \tilde{L} < \frac{1}{2}, \qquad 0 < \tilde{\theta} \le \frac{\tilde{L}}{2} < \frac{1}{4},
+\]
+so that $x^\theta = Y^{\tilde{\theta}}$, $x^L = Y^{\tilde{L}}$, $x^{1/4} = Y^{1/2}$, and $x^{1/2} = Y$. Call an integer $n = uv$ ($(u,v) \in \B(Y,\delta)$) \emph{visible} if $n$ has a divisor $d \in [x^\theta, x^L]$, and \emph{invisible} otherwise. Write every $n$ uniquely as $n = n_1 n_2$ with $P^+(n_1) < x^\theta \le P^-(n_2)$ (where $P^+(1) = 1$, $P^-(1) = \infty$), so $\gcd(n_1, n_2) = 1$.
+
+\subsection{The 3-term univariate sieve weight \texorpdfstring{$H_3(n)$}{H3(n)}}
+Define the truncated M\"obius factor
+\[
+  \mu_{\le x^\theta}(n_1) \;:=\; \sum_{\substack{d_1 \mid n_1 \\ d_1 \le x^\theta}} \mu(d_1),
+\]
+and the $3$-term univariate sieve weight
+\begin{equation}\label{eq:H3-def}
+  H_3(n) \;:=\; \mu_{\le x^\theta}(n_1) \cdot G_3(n_2),
+  \qquad
+  G_3(n_2) \;:=\; 1
+  - \sum_{\substack{p \mid n_2 \\ x^L < p \le \sqrt{Y}}} 1
+  + \sum_{\substack{p < q,\; pq \mid n_2 \\ x^L < p < q \le \sqrt{Y} \\ pq \le Y / x^\theta}} 1.
+\end{equation}
+Notice that $H_3(n) = \sum_{d \mid n,\, d \le Y} \Lambda^-_d$ is a purely univariate divisor sum of level $d = d_1 d_2 \le x^\theta \cdot (Y/x^\theta) = Y = x^{1/2}$, supported entirely in the $G_1$ domain (the M\"obius factor $\mu(d_1)$ requires no truncation beyond $d_1 \le x^\theta$ on invisibles).
+
+\begin{lemma}[Pointwise structure of $H_3$ on invisibles]\label{lem:H3-pointwise}
+Assume~\eqref{eq:param-range} and let $n = uv$ with $(u,v) \in \B(Y,\delta)$ be invisible and squarefree (with $\delta < 1/10$ and $Y$ sufficiently large).
+\begin{enumerate}
+\item[(i)] If $n_1 > 1$, then $n_1 < x^\theta$ and hence $\mu_{\le x^\theta}(n_1) = 0$, so $H_3(n) = 0$.
+\item[(ii)] If $n_1 = 1$, then every prime factor of $n$ exceeds $x^L$, so $\Omega(u) \in \{1, 2\}$ and $\Omega(v) \in \{1, 2\}$. Writing $p_1 = P^-(u)$ when $\Omega(u) = 2$ and $q_1 = P^-(v)$ when $\Omega(v) = 2$:
+\[
+  H_3(n) \;=\;
+  \begin{cases}
+    +1 & \text{if } \Omega(u) = \Omega(v) = 1 \text{ (prime pair)}, \\
+    0 & \text{if } \{\Omega(u), \Omega(v)\} = \{1, 2\}, \\
+    0 & \text{if } \Omega(u) = \Omega(v) = 2 \text{ and } p_1 q_1 \le Y/x^\theta, \\
+    -1 & \text{if } \Omega(u) = \Omega(v) = 2 \text{ and } p_1 q_1 > Y/x^\theta,
+  \end{cases}
+\]
+except on the thin boundary band where some half $w \in \{u, v\}$ satisfies $w = r_1 r_2$ with both $r_1, r_2 \in (\sqrt{Y}, \sqrt{(1+\delta)Y}]$, on which $H_3(n) \le 1$ and the total contribution to $\sum b_{u,v}$ is $O(\delta^2 X_{\mathrm{tot}}/(\log Y)^2)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) If $n_1 \ge x^\theta$, then since every prime factor of $n_1$ is $< x^\theta$, multiplying the prime factors of $n_1$ sequentially until the partial product first reaches $\ge x^\theta$ produces a divisor $d \mid n_1$ with $d \in [x^\theta, x^{2\theta}) \subseteq [x^\theta, x^L]$ (as $2\theta \le L$), contradicting invisibility. Hence $n_1 < x^\theta$, so every divisor $d_1 \mid n_1$ satisfies $d_1 \le n_1 < x^\theta$, and $\mu_{\le x^\theta}(n_1) = \sum_{d_1 \mid n_1}\mu(d_1) = 0$ whenever $n_1 > 1$.
+
+(ii) If $n_1 = 1$ and $n$ is invisible, then $P^-(n) > x^L = Y^{\tilde{L}}$. Since $\tilde{L} > 1/3$, any product of three primes $> Y^{\tilde{L}}$ exceeds $Y^{3\tilde{L}} > (1+\delta)Y$ for $Y$ large, forcing $\Omega(u), \Omega(v) \in \{1, 2\}$. Outside the thin boundary band where $r_1, r_2 \in (\sqrt{Y}, \sqrt{(1+\delta)Y}]$, a semiprime $w = r_1 r_2 \in (Y, (1+\delta)Y]$ has $r_1 \le \sqrt{Y} < r_2$ uniquely, so the number $m$ of prime divisors of $n$ in $(x^L, \sqrt{Y}]$ equals $(\Omega(u)-1) + (\Omega(v)-1) \in \{0, 1, 2\}$.
+\begin{itemize}
+\item For $m = 0$ (prime pair): $G_3(n) = 1$.
+\item For $m = 1$ (one side prime, one semiprime): $G_3(n) = 1 - 1 + 0 = 0$.
+\item For $m = 2$ (both sides semiprimes, factors $p_1 \le \sqrt{Y}$ and $q_1 \le \sqrt{Y}$): $G_3(n) = 1 - 2 + \ind_{p_1 q_1 \le Y/x^\theta}$, which is $0$ when $p_1 q_1 \le Y/x^\theta$ and $-1$ when $p_1 q_1 > Y/x^\theta$.
+\end{itemize}
+Finally, the boundary band requires both primes of a half to lie in an interval of relative width $O(\delta)$, contributing $O(\delta^2)$ relative to the prime-pair count by~\eqref{eq:gPNT}.
+\end{proof}
+
+\begin{lemma}[Evaluation and quadratic expansion of $I_{\mathrm{2D}}(\theta, L)$]\label{lem:I2D-eval}
+Let $(\theta, L)$ satisfy~\eqref{eq:param-range}.
+\begin{enumerate}
+\item[(i)] At $(\theta, L) = (0.10, 0.20)$, the condition $a + b > 1 - 2\theta = 0.80$ holds automatically on $[2L, 1/2]^2 = [0.40, 0.50]^2$, whence
+\[
+  I_{\mathrm{2D}}(0.10, 0.20) \;=\; \left(\int_{2/5}^{1/2} \frac{da}{a(1-a)}\right)^2 \;=\; \left(\ln\frac{3}{2}\right)^2 \;=\; 0.16440195\ldots
+\]
+\item[(ii)] Whenever $L + \theta \le 1/4$ (equivalently $2L \le 1/2 - 2\theta$), the triangle $\{u, v \ge 0 : u + v < 2\theta\}$ lies wholly inside $[0, 1/2 - 2L]^2$. Substituting $a = \frac{1}{2} - u$ and $b = \frac{1}{2} - v$ gives
+\[
+  I_{\mathrm{2D}}(\theta, L)
+  \;=\;
+  \iint_{\substack{u, v \ge 0 \\ u + v < 2\theta}} \frac{16\,du\,dv}{(1 - 4u^2)(1 - 4v^2)}
+  \;=\;
+  32\theta^2 + \frac{512}{3}\theta^4 + O(\theta^6),
+\]
+independent of $L$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(i) follows directly from $\int \frac{da}{a(1-a)} = \ln\frac{a}{1-a}$. For~(ii), $a = \frac{1}{2} - u \ge 2L$ holds whenever $u < 2\theta \le \frac{1}{2} - 2L$. Expanding $(1 - 4u^2)^{-1}(1 - 4v^2)^{-1} = 1 + 4(u^2 + v^2) + O((u^2+v^2)^2)$ and integrating over the triangle $\{u, v \ge 0 : u + v < 2\theta\}$ of area $2\theta^2$, using $\int_0^{2\theta} u^2(2\theta - u)\,du = \frac{4}{3}\theta^4$, gives $16 \cdot 2\theta^2 + 64 \cdot \frac{8}{3}\theta^4 + O(\theta^6) = 32\theta^2 + \frac{512}{3}\theta^4 + O(\theta^6)$.
+\end{proof}
+
+\subsection{The 2-term shifted-divisor weight \texorpdfstring{$H_\tau(n)$}{H\_tau(n)} and unconditional \texorpdfstring{$(\mathrm{D}_\theta)$}{(D\_theta)}}
+Define the $2$-term strictly univariate weight on $\B(Y, \delta)$:
+\begin{equation}\label{eq:Htau-def}
+  H_\tau(n) \;:=\; \mu_{\le x^\theta}(n_1)\left(\frac{\tau(n)}{4} - 2\sum_{\substack{p \mid n_2 \\ x^L < p \le \sqrt{Y}}} 1\right).
+\end{equation}
+
+\begin{lemma}[Exact indicator property of $H_\tau$ on invisibles]\label{lem:Htau-pointwise}
+Let $(\theta, L)$ satisfy~\eqref{eq:param-range} and let $n = uv$ with $(u,v) \in \B(Y,\delta)$ be invisible and squarefree, outside the thin boundary band $r_1, r_2 \in (\sqrt{Y}, \sqrt{(1+\delta)Y}]$. Then
+\[
+  H_\tau(n) \;=\; \ind_{\Omega(u) = \Omega(v) = 1}.
+\]
+\end{lemma}
+
+\begin{proof}
+If $n_1 > 1$, Lemma~\ref{lem:H3-pointwise}(i) gives $\mu_{\le x^\theta}(n_1) = 0$. If $n_1 = 1$, then $a := \Omega(u) - 1 \in \{0, 1\}$ and $b := \Omega(v) - 1 \in \{0, 1\}$. Since $n = uv$ is squarefree with $\gcd(u, v) = 1$, we have $\tau(n) = 2^{\Omega(u)+\Omega(v)} = 4(1 + a)(1 + b)$, while $\sum_{p \mid n,\, x^L < p \le \sqrt{Y}} 1 = a + b$. Hence
+\[
+  H_\tau(n) \;=\; (1 + a)(1 + b) - 2(a + b) \;=\; 1 - a - b + ab \;=\; (1 - a)(1 - b) \;=\; \ind_{a = b = 0}. \qedhere
+\]
+\end{proof}
+
+\begin{proposition}[Unconditional $(\mathrm{D}_\theta)$ on $\{X^2 - 1\}$ for $\theta < 1/7$]\label{prop:D-uncond}
+Let $a_{u,v} = \ind_{v = u + 2,\; 2 \nmid u}$ and let $b_{u,v}$ be the explicit diagonal-band comparison sequence~\eqref{eq:b-def} on $\B_{H_0}(Y, \delta)$ ($H_0 = Y/(\log Y)^{C_1}$, $w_{u,v} = a_{u,v} - b_{u,v}$). For every odd squarefree coprime pair $(d_1, d_2)$, define the holomorphic Euler product on $\operatorname{Re}(s_1), \operatorname{Re}(s_2) > 1/2$:
+\begin{equation}\label{eq:F-euler}
+  \mathcal{F}_{d_1, d_2}(s_1, s_2)
+  \;:=\;
+  \bigl(1 - 2^{-s_1}\bigr)^2\bigl(1 - 2^{-s_2}\bigr)^2 \prod_{p > 2} B_p(s_1, s_2;\; d_1, d_2),
+\end{equation}
+where for odd primes $p$, writing $q_i := (1 - p^{-s_i})^2$:
+\[
+  B_p(s_1, s_2;\; d_1, d_2) \;:=\;
+  \begin{cases}
+    q_1 q_2 \left[\dfrac{1 - 2/p}{(1 - 1/p)^2} + \dfrac{1}{1 - 1/p}\bigl(q_1^{-1} + q_2^{-1} - 2\bigr)\right] & \text{if } p \nmid d_1 d_2, \\[8pt]
+    \dfrac{q_2(1 - q_1)}{1 - 1/p} & \text{if } p \mid d_1, \\[8pt]
+    \dfrac{q_1(1 - q_2)}{1 - 1/p} & \text{if } p \mid d_2,
+  \end{cases}
+\]
+and set the explicit degree-$2$ main-term polynomial
+\begin{equation}\label{eq:P-main}
+  P_{d_1, d_2}(L) \;:=\; \bigl(\partial_{s_1} + L + 2\gamma\bigr)\bigl(\partial_{s_2} + L + 2\gamma\bigr)\,\mathcal{F}_{d_1, d_2}(s_1, s_2)\Big|_{s_1 = s_2 = 1}
+\end{equation}
+(whose leading coefficient is $\mathcal{F}_{d_1, d_2}(1, 1) = \frac{1}{2\pi^2}\prod_{p \mid d_1 d_2}\frac{2p - 1}{p(p + 1)}$). Then for every $D = Y^{2\theta}$ with $\theta < 1/7$, both the $a$-side and the $b$-side sums have the identical main term $2\int_{Y}^{(1+\delta)Y} P_{d_1, d_2}(\log t)\,dt$, and their difference satisfies
+\begin{equation}\label{eq:D-uncond-diff}
+  \sum_{\substack{d_s \le D \\ d_s \mid P(D)}} \mu(d_s) \sum_{\substack{(u, v) \in \B_{H_0}(Y,\delta) \\ d_s \mid uv}} w_{u,v}\,\tau(uv)
+  \;\ll_\varepsilon\;
+  Y^\varepsilon\big(Y^{3/4} D^{7/8} + Y^{5/6} D^{7/12} + Y^{2/3} + Y^{1/2} D^{1/2}\big) + \frac{\delta Y}{(\log Y)^{C_1 - 3}}.
+\end{equation}
+In particular, $(\mathrm{D}_\theta)$ holds unconditionally for all $0 < \theta \le L/2 < 1/8 < 1/7$ and every $\delta = (\log Y)^{-C}$ (once $C_1 > B + 4$).
+\end{proposition}
+
+\begin{proof}
+Since $d_s$ is odd and squarefree and $\gcd(u, v) = 1$ on $\B(Y, \delta)$, every divisibility $d_s \mid uv$ splits uniquely as $d_s = d_1 d_2$ with $\gcd(d_1, d_2) = 1$, $d_1 \mid u$, and $d_2 \mid v$. We evaluate the $a$-side and $b$-side separately and verify that their main terms agree identically.
+
+\emph{Step~1: Evaluation of the $a$-side.}
+Writing $u = d_1 m$ and $v = u + 2 = d_2 k$, M\"obius inversion on $e_1 = \gcd(d_1, m)$ yields for any squarefree $d_1$ and any $m \ge 1$ the exact multiplicative identity
+\begin{equation}\label{eq:tau-dm}
+  \tau(d_1 m) \;=\; \sum_{e_1 \mid (d_1, m)} \mu(e_1)\,\tau(d_1 / e_1)\,\tau(m / e_1)
+\end{equation}
+(checked on prime powers $d_1 = p,\, m = p^a$: $2(a+1) - a = a + 2 = \tau(p^{a+1})$). Applying~\eqref{eq:tau-dm} to both $\tau(d_1 m)$ and $\tau(d_2 k)$ and setting $m = e_1 m'$, $k = e_2 k'$, $a = d_1 e_1$, $b = d_2 e_2$, the inner sum reduces to a linear combination of $\tau(d_1)\tau(d_2) \ll Y^\varepsilon$ shifted convolutions
+\[
+  \Sigma(a, b) \;:=\; \sum_{\substack{Y < a m' \le (1+\delta)Y \\ a m' + 2 = b k'}} \tau(m')\,\tau(k')
+\]
+with $a, b$ odd, $\gcd(a, b) = 1$, $a \ge d_1$, and $b \ge d_2$. By symmetry of $u \leftrightarrow v$ (replacing $+2$ by $-2$), we may assume $b \ge a$ for each pair $(a, b)$. Expanding $\tau(k')$ by Dirichlet's hyperbola method, $\tau(k') = 2\sum_{r \mid k',\, r < \sqrt{k'}} 1 + \ind_{k' = \square}$, fixes $r \le \sqrt{2Y/b}$ and imposes the congruence $a m' \equiv -2 \pmod{br}$ over an interval of length $\le X_0 := Y/a$. Any prime dividing $\gcd(a, r)$ must divide $-2$, impossible since $a$ is odd; thus $\gcd(a, br) = 1$ and $m' \equiv c \pmod{Q}$ with $Q = br$ and $\gcd(c, Q) \mid 2$.
+
+By the classical Kloosterman-sum bound of Selberg, Hooley~\cite{Hooley1957}, and Heath-Brown~\cite[Corollary~1, p.~409]{HB1979},
+\[
+  \sum_{\substack{m' \le X_0 \\ m' \equiv c \pmod Q}} \tau(m')
+  \;=\;
+  M(X_0; Q, c) + O_\varepsilon\!\left(\big(X_0^{1/3} + Q^{1/2}\big) X_0^\varepsilon\right)
+\]
+uniformly for all $Q \ge 1$ and $\gcd(c, Q) \mid 2$. Summing the error over $r \le \sqrt{2Y/b}$ yields
+\[
+  E_a(a, b) \;\ll_\varepsilon\; Y^\varepsilon \sum_{r \le \sqrt{2Y/b}} \!\left((Y/a)^{1/3} + (br)^{1/2}\right)
+  \;\ll_\varepsilon\; Y^\varepsilon\!\left(Y^{5/6} a^{-1/3} b^{-1/2} + Y^{3/4} b^{-1/4}\right).
+\]
+Since $a \ge d_1$ and $b \ge d_2$, summing over $e_1 \mid d_1,\, e_2 \mid d_2$ loses only $Y^\varepsilon$. Summing over $d_1 d_2 \le D$ with $d_2 \ge d_1$ (splitting at $d_2 = \sqrt{D}$):
+\begin{align*}
+  \sum_{\substack{d_1 d_2 \le D \\ d_2 \ge d_1}} d_2^{-1/4}
+  &\;\le\; \sum_{d_2 \le \sqrt{D}} d_2^{3/4} + D \sum_{\sqrt{D} < d_2 \le D} d_2^{-5/4} \;\ll\; D^{7/8}, \\
+  \sum_{\substack{d_1 d_2 \le D \\ d_2 \ge d_1}} d_1^{-1/3} d_2^{-1/2}
+  &\;\le\; \sum_{d_2 \le \sqrt{D}} d_2^{1/6} + D^{2/3}\sum_{\sqrt{D} < d_2 \le D} d_2^{-7/6} \;\ll\; D^{7/12},
+\end{align*}
+giving a total $a$-side error $O_\varepsilon\bigl(Y^\varepsilon(Y^{3/4} D^{7/8} + Y^{5/6} D^{7/12})\bigr)$.
+
+\emph{Step~2: Evaluation of the $b$-side on the diagonal band $|v - u| \le H_0$.}
+Expand the multiplicative weight $\mathfrak{w}(u, v) = \prod_{p > 2} \mathfrak{w}_p(u, v)$ in~\eqref{eq:b-def} as a bivariate Dirichlet convolution over odd squarefree $m_1, m_2$:
+\[
+  \mathfrak{w}(u, v)
+  \;=\; C_2 \sum_{\substack{g, h_1, h_2 \ge 1 \text{ odd, sqf} \\ \text{pairwise coprime}}}
+  \widetilde{\kappa}(g h_1, g h_2)\,\ind_{g h_1 \mid u,\; g h_2 \mid v},
+\]
+where $\widetilde{\kappa}(p, 1) = \widetilde{\kappa}(1, p) = \frac{1}{p - 2}$ and $\widetilde{\kappa}(p, p) = -\frac{p}{p - 2}$ at each odd prime $p$. Writing $L_1 = [d_1, g h_1]$ and $L_2 = [d_2, g h_2]$, we have $|\widetilde{\kappa}(g h_1, g h_2)| \ll_\varepsilon g^\varepsilon (h_1 h_2)^{-1+\varepsilon}$, while the density of $(u, v)$ divisible by $(L_1, L_2)$ is $(L_1 L_2)^{-1} \ll (d_1 d_2)^{-1} g^{-2} (h_1 h_2)^{-1}$. Truncating $g h_1 h_2 > Z_0 := Y^{1/3}$ (noting $v \neq u$ on $\gcd(u, v) = 1$, so $g \mid (v - u)$ forces $g \le H_0$) and counting pairs with $L_1 \mid u,\, L_2 \mid v$ by $\le (\frac{\delta Y}{L_1} + 1)(\frac{2 H_0}{L_2} + 1)$ gives a tail error bounded by $\frac{1}{H_0}\sum_{d_1 d_2 \le D} \sum_{g h_1 h_2 > Z_0,\, g \le H_0} (\frac{\delta Y}{L_1} + 1)(\frac{2 H_0}{L_2} + 1) \frac{Y^\varepsilon}{h_1 h_2} \ll_\varepsilon (Y^{2/3} + D) Y^\varepsilon \ll_\varepsilon Y^{2/3 + \varepsilon}$ (since $D < Y^{2/7}$). For each $(g, h_1, h_2)$ with $g h_1 h_2 \le Z_0$, for each fixed odd $u \in (Y, (1+\delta)Y]$ with $L_1 \mid u$, we evaluate $\sum_{|v - u| \le H_0,\, 2\nmid v,\, L_2 \mid v} \tau(v)$ by Dirichlet's hyperbola method on $[u - H_0, u + H_0]$ with error $O_\varepsilon((Y / L_2)^{1/2} Y^\varepsilon)$ (and main term matching $\frac{H_0}{L_2}(\log u + 2\gamma + \dots)$ up to $O(H_0^2 / (Y L_2)) = O(H_0 (\log Y)^{-C_1} / L_2)$). Dividing by $H_0$ and summing over $u$ with $L_1 \mid u$ (whose own hyperbola error is $O_\varepsilon((Y/L_1)^{1/2} Y^\varepsilon)$) gives a product error
+\[
+  \left(\frac{\delta (\log Y)^{C_1 + 1}}{L_1}\Bigl(\frac{Y}{L_2}\Bigr)^{1/2}
+  + \frac{1}{L_2}\Bigl(\frac{Y}{L_1}\Bigr)^{1/2}\right) Y^\varepsilon
+  \;\ll_\varepsilon\;
+  Y^{1/2 + 2\varepsilon} \left(\frac{1}{d_1 d_2^{1/2}} + \frac{1}{d_2 d_1^{1/2}}\right) \frac{1}{g^{3/2-\varepsilon} h_1^{2-\varepsilon} h_2^{3/2-\varepsilon}},
+\]
+plus the archimedean band shift $O(\delta Y (\log Y)^{2 - C_1} / (d_1 d_2))$ from $\log v = \log u + O(H_0/Y)$. Summing over $(g, h_1, h_2)$ and $d_1 d_2 \le D$ yields a total $b$-side error $O_\varepsilon(Y^{2/3+\varepsilon} + Y^{1/2+\varepsilon} D^{1/2}) + O(\delta Y (\log Y)^{3 - C_1})$.
+
+\emph{Step~3: Explicit degree-$2$ main term and exact cancellation.}
+For any fixed odd coprime squarefree $(d_1, d_2)$, the bivariate Dirichlet series of $b_{u,v}\tau(u)\tau(v)$ weighted by $\ind_{d_1 \mid u,\, d_2 \mid v}$ (summed over odd $u, v \ge 1$) is $\sum_{u, v \text{ odd},\, d_1 \mid u,\, d_2 \mid v} \mathfrak{w}(u, v)\tau(u)\tau(v) u^{-s_1} v^{-s_2} = \zeta(s_1)^2 \zeta(s_2)^2 \mathcal{F}_{d_1, d_2}(s_1, s_2)$, with $\mathcal{F}_{d_1, d_2}$ given explicitly by~\eqref{eq:F-euler} (since $B_p(1, 1) = 1 - p^{-2}$ for $p \nmid d_1 d_2$, the Euler product converges absolutely on $\operatorname{Re}(s_1), \operatorname{Re}(s_2) > 1/2$). Taking the double residue at $(s_1, s_2) = (1, 1)$ along the diagonal $v = u(1 + O((\log Y)^{-C_1}))$ (using $\zeta(1 + u_i)^2 = u_i^{-2}(1 + 2\gamma u_i + \dots)$ and $t^{u_1 + u_2} = 1 + (u_1 + u_2)\log t + u_1 u_2 (\log t)^2 + \dots$) produces the explicit $b$-side main term $2\int_{Y}^{(1+\delta)Y} P_{d_1, d_2}(\log t)\,dt$ with $P_{d_1, d_2}$ in~\eqref{eq:P-main} (the factor $2$ reflects that there are $H_0$ odd integers $v \in [u - H_0, u + H_0]$ normalized by $1/H_0$, while the bivariate Dirichlet series includes all odd $(u,v)$ of joint density $1/4$, divided by $1/2$ to match the $1/2$-density odd sum over $u$). On the $a$-side, expanding $\tau(d_1 u') = \sum_{e_1 \mid \gcd(d_1, u')} \mu(e_1)\tau(d_1/e_1)\tau(u'/e_1)$ and similarly $\tau(d_2 v')$ reduces $\sum_{Y < u \le (1+\delta)Y,\, 2\nmid u,\, d_1 \mid u,\, d_2 \mid u+2} \tau(u)\tau(u+2)$ to a finite linear combination of congruence-free binary shifted divisor sums $\sum_{A m - B n = 2} \tau(m)\tau(n)$ (with $A = d_2 e_2$, $B = d_1 e_1$ odd coprime and parity enforced by inclusion--exclusion at $2$). Applying the binary shifted divisor main-term method of Estermann, Heath-Brown, Motohashi, and Topacogullari~\cite{Estermann1931,HB1979,Motohashi1994,Topacogullari2016}---whose degree-$2$ polynomial is determined solely by the asymptotic congruence densities $\rho_a(R_1, R_2) = (R_1 R_2)^{-1}\ind_{\gcd(R_1, R_2) = 1} \equiv \rho_b(R_1, R_2)$ for all odd $(R_1, R_2)$---yields the exact same integral $2\int_{Y}^{(1+\delta)Y} P_{d_1, d_2}(\log t)\,dt$ (with leading term $\frac{1}{\pi^2}\prod_{p \mid d_1 d_2}\frac{2p-1}{p(p+1)}\cdot \delta Y (\log Y)^2$). Subtracting the two sides cancels the main term identically and leaves~\eqref{eq:D-uncond-diff}.
+\end{proof}
+
+\begin{remark}[Spectral refinements of shifted divisor convolutions]
+The shifted binary divisor problem $\sum_{n \le Y} \tau(n)\tau(n+h)$ was initiated by Estermann~\cite{Estermann1931} ($O(Y^{11/12+\varepsilon})$) and improved via Weil's Kloosterman bound by Heath-Brown~\cite{HB1979} ($O(Y^{5/6+\varepsilon})$). Spectral methods on $\mathrm{SL}_2(\Z)\backslash\mathbb{H}$ (Deshouillers--Iwaniec~\cite{DI1982}, Motohashi~\cite{Motohashi1994}, and Topacogullari~\cite{Topacogullari2016} for generalized divisor convolutions) push the error down to $O(Y^{2/3+\varepsilon})$ and allow larger moduli $D$, though Proposition~\ref{prop:D-uncond} shows that the elementary Weil bound already covers the entire range $\theta \le L/2 < 1/8 < 1/7$.
+\end{remark}
+
+%==============================================================================
+\section{Rigorous Perron/Buchstab Reduction of the Visibles}\label{sec:visibles}
+
+In this section we prove that for both $H_3$ and $H_\tau$, the sum over visible integers $n = uv$ reduces strictly to the \emph{structured} univariate Type~II estimate $(\mathrm{II}^{\mathrm{struct}}_{\theta, L})$, playing the role of Proposition~7.19 / Proposition~7.22 in~\cite{FM2024}.
+
+\subsection{Collapse to a univariate sequence}
+Because the visible indicator $\ind_{uv \text{ vis}}$ and both sieve weights $H_3(uv), H_\tau(uv)$ depend only on the integer product $n = uv \in (x, (1+\delta)^2 x]$, we define the collapsed univariate sequence
+\begin{equation}\label{eq:W-collapse}
+  W(n) \;:=\; \sum_{\substack{(u, v) \in \B(Y, \delta) \\ u v = n}} w_{u, v} \qquad \bigl(x < n \le (1+\delta)^2 x\bigr).
+\end{equation}
+Then $\sum_{(u,v) \in \B(Y,\delta),\, uv \text{ vis}} w_{u,v} H(uv) = \sum_{x < n \le (1+\delta)^2 x,\, n \text{ vis}} W(n) H(n)$ for both $H \in \{H_3, H_\tau\}$, and hypothesis $(\mathrm{II}^{\mathrm{struct}}_{\theta, L})$ is already stated directly for $W(n)$. Moreover, by~$(\mathrm{W})$, $\sum_n |W(n)|\tau^2(n) \le X_{\mathrm{tot}}(\log x)^\varpi \le x^{1.1}$ for $x$ large (so $|W(n)| \le x^{1.1}$, ensuring $|\alpha_{d,m}| \le x^2$ in~\cite[Lemma~7.17]{FM2024}) and $x^{-90} \ll X_{\mathrm{tot}}(\log x)^{-A}$ (since $X_{\mathrm{tot}} \ge x^{1/2-o(1)}$). Thus Ford--Maynard's univariate Lemmas~7.9, 7.16, and~7.17 apply directly to $W(n)$ without changing their domains. The condition $2\theta \le L$ also simplifies the visible combinatorics substantially.
+
+\begin{lemma}[Exact two-case partition of visibles]\label{lem:caseAB}
+Assume $0 < \theta \le L/2$, and write every integer $n$ uniquely as $n = n_1 n_2$ with $P^+(n_1) < x^\theta \le P^-(n_2)$. Then:
+\begin{enumerate}
+\item[(i)] $n$ is visible (has a divisor in $[x^\theta, x^L]$) if and only if either
+\[
+  \text{\textbf{(Case~A)}}\;\; n_1 \ge x^\theta
+  \qquad\text{or}\qquad
+  \text{\textbf{(Case~B)}}\;\; n_1 < x^\theta \text{ and } n_2 \text{ has a divisor in } [x^\theta, x^L].
+\]
+These two cases are disjoint.
+\item[(ii)] In Case~B, $\mu_{\le x^\theta}(n_1) = \ind_{n_1 = 1}$ identically.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) If $n_1 \ge x^\theta$, greedy multiplication of the prime factors of $n_1$ (each $< x^\theta$) hits $[x^\theta, x^{2\theta}) \subseteq [x^\theta, x^L]$, so $n$ is visible. Conversely, suppose $d = d_1 d_2 \mid n$ lies in $[x^\theta, x^L]$ ($d_1 \mid n_1$, $d_2 \mid n_2$) and $n_1 < x^\theta$. Then $d_1 \le n_1 < x^\theta$, so $d_2 > 1$, which implies $x^\theta \le P^-(n_2) \le d_2 \le d_1 d_2 \le x^L$; thus $n_2$ has a divisor in $[x^\theta, x^L]$.
+(ii) If $n_1 < x^\theta$, every divisor $d_1 \mid n_1$ satisfies $d_1 \le n_1 < x^\theta$, so $\mu_{\le x^\theta}(n_1) = \sum_{d_1 \mid n_1} \mu(d_1) = \ind_{n_1 = 1}$.
+\end{proof}
+
+\begin{proposition}[Visible reduction for $H_3$]\label{prop:vis-H3}
+Assume~\eqref{eq:param-range}, $(\mathrm{II}^{\mathrm{struct}}_{\theta, L})$, and $(\mathrm{W})$. For every $A \ge 1$, if $B$ is sufficiently large in terms of $A, \varpi, \theta, L$, then
+\[
+  \sum_{\substack{(u, v) \in \B(Y,\delta) \\ uv \text{ visible}}} w_{u,v}\, H_3(uv)
+  \;=\; \sum_{\substack{x < n \le (1+\delta)^2 x \\ n \text{ visible}}} W(n)\, H_3(n)
+  \;\ll_{\theta, L, A}\; \frac{X_{\mathrm{tot}}}{(\log x)^A}.
+\]
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:caseAB}(i), split the univariate sum over $W(n)$ into Case~B and Case~A.
+
+\emph{Case~B ($n_1 < x^\theta$, $n_2$ visible).} By Lemma~\ref{lem:caseAB}(ii), only $n_1 = 1$ survives, so $n = n_2 = p_1 \cdots p_k$ with $x^\theta \le p_1 \le \dots \le p_k$ and $1 \le k \le \lfloor 1/\theta \rfloor$. By~$(\mathrm{W})$, terms with $p_i = p_j$ ($i \neq j$) contribute $O(X_{\mathrm{tot}}(\log x)^{-A})$, so we may assume $p_1 < \dots < p_k$. Fixing $k$, the subset of indices with $p_j \in (x^L, \sqrt{Y}]$, and the pairs with $p_i p_j \le Y/x^\theta$, the factor $G_3(n_2)$ is constant on each of $O_\theta(1)$ linear-inequality regions in $(\log p_1, \dots, \log p_k)$. By inclusion-exclusion on the nonempty collection $\mathcal{E}$ of subsets $E \subseteq [k]$ with $\prod_{j \in E} p_j \in [x^\theta, x^L]$, fix one $E_0 \in \mathcal{E}$. Applying smoothed Mellin separation~\cite[Lemma~7.10, p.~41]{FM2024} with smoothing width $\delta_{\mathrm{sm}} = (\log x)^{-C_0}$ and Mellin truncation height $T = (\log x)^{C_2}$ ($C_2 > 2C_0 + A + \varpi + 10$) to each of the $O_\theta(1)$ ordering and product constraints removes all couplings between $\{p_j : j \in E_0\}$ and $\{p_j : j \notin E_0\}$ at a cost of $(\log x)^{O_\theta(1)}$: the Mellin tail $|t| > T$ is bounded by $\int_{|t|>T} \delta_{\mathrm{sm}}^{-1} t^{-2}\,dt \cdot \sum |W(n)|\tau^2(n) \ll X_{\mathrm{tot}} (\log x)^{C_0 + \varpi - C_2} \ll X_{\mathrm{tot}} (\log x)^{-A}$, while the thin boundary collar $g_{\delta_{\mathrm{sm}}}$ is bounded using $|W(n)| \le W(n) + 2 B(n)$ (with the $W$-part again truncated at $|t| \le T$ and the $B$-part having relative width $\delta_{\mathrm{sm}} = (\log x)^{-C_0}$ on the smooth comparison sequence $b_{u,v}$, hence $\ll X_{\mathrm{tot}}(\log x)^{O(1)-C_0} \ll X_{\mathrm{tot}}(\log x)^{-A}$). Each prime indicator $\ind_{p_j \text{ prime}}$ is twisted only by $p_j^{i t_j}$ with $|t_j| \le (\log x)^{C_2}$. Setting $m = \prod_{j \in E_0} p_j \in [x^\theta, x^L]$ and $k' = \prod_{j \notin E_0} p_j$ yields a structured prime-product bilinear sum of class~(i) in $(\mathrm{II}^{\mathrm{struct}}_{\theta, L})$, bounded by $\ll_\theta X_{\mathrm{tot}} (\log x)^{O_\theta(1) - B}$.
+
+\emph{Case~A ($n_1 \ge x^\theta$).} Write $n_1 = d_1 v_1$ with $d_1 \le x^\theta$, $d_1 v_1 \ge x^\theta$, and $P^+(d_1 v_1) < x^\theta \le P^-(n_2)$, so that
+\[
+  \sum_{\text{Case A}} W(n) H_3(n)
+  \;=\;
+  \sum_{\substack{n = d_1 v_1 n_2 \\ d_1 \le x^\theta \le d_1 v_1 \\ P^+(d_1 v_1) < x^\theta \le P^-(n_2)}}
+  \mu(d_1)\, G_3(n_2)\, W(d_1 v_1 n_2).
+\]
+Both $f_1(d_1) = \mu(d_1)$ and $f_2(v_1) = 1$ are splittable with respect to $L_{\mathrm{split}} = x^{\theta/2}$ by~\cite[Lemma~7.16(i),(ii)]{FM2024}. Applying~\cite[Lemma~7.17]{FM2024} with $\sigma = \theta$ to $d_1$ and $v_1$ (valid since $|W(n) G_3(n_2)| \ll_\theta x^{1.1} \le x^2$) replaces $d_1 v_1$ (up to $O(x^{-90}) \ll X_{\mathrm{tot}}(\log x)^{-A}$ and a factor $(\log x)^{O_\theta(1)}$) by a product $r_1 \cdots r_s t_1 \cdots t_q$ ($s, q \le 3/\theta + 2$) with canonical smooth-block weights $\beta_j(r_j), \beta'_j(t_j)$, where every factor satisfies $r_j, t_j \le x^\theta$ and their total product is $n_1 \ge x^\theta$.
+
+Because every factor in $\{r_1, \dots, r_s, t_1, \dots, t_q\}$ is $\le x^\theta$ and their product is $\ge x^\theta$, greedy multiplication guarantees at least one nonempty subset $E \subseteq \{r_1, \dots, t_q\}$ whose product lies in $[x^\theta, x^{2\theta}) \subseteq [x^\theta, x^L]$. By inclusion-exclusion over such subsets $E$, fix one $E_0$. Remove the $O_\theta(1)$ range and product constraints ($d_1 \le x^\theta$, $n_1 \ge x^\theta$, $r_j \in (x^{\theta/3}, x^\theta]$, and $E \neq E_0$) via the same smoothed Mellin separation~\cite[p.~41]{FM2024} at logarithmic height $|t| \le (\log x)^{C_2}$ (and similarly inside~\cite[Lemma~7.17]{FM2024}, where the separation $P^-(d_i) \pm \frac{1}{2} \ge P^+(d_{i+1})$ involves ratios of primes with collar width $\delta_{\mathrm{sm}} = (\log x)^{-C_0}$). Setting $m = \prod_{j \in E_0} y_j \in [x^\theta, x^L]$ and $k' = \bigl(\prod_{j \notin E_0} y_j\bigr) n_2$, the entire rough factor $G_3(n_2)$ resides inside $\kappa_{k'}$, disjoint from $E_0$. This is precisely a smooth-block bilinear sum of class~(ii) in $(\mathrm{II}^{\mathrm{struct}}_{\theta, L})$, yielding $\ll_\theta X_{\mathrm{tot}} (\log x)^{O_\theta(1) - B}$.
+\end{proof}
+
+To extend Proposition~\ref{prop:vis-H3} to $H_\tau(n)$ (where $\tau(n_1)$ is divisor-bounded rather than $1$-bounded), we combine an exact multiplicative splitting identity with the divisor-bounded version of~\cite[Lemma~7.17]{FM2024}.
+
+\begin{lemma}[Multiplicative splitting of $\mu_{\le Z}(n_1)\tau(n_1)$]\label{lem:mu-tau-split}
+For every integer $n_1 \ge 1$ and every $Z \ge 1$,
+\begin{equation}\label{eq:mu-tau-id}
+  \mu_{\le Z}(n_1)\,\tau(n_1)
+  \;=\;
+  \sum_{\substack{n_1 = e^2 u' v' \\ e u' \le Z,\; \gcd(e, u') = 1}}
+  \mu^2(e)\,\mu(u')\,\tau(u')\,\tau(v').
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $\mu_{\le Z}(n_1)\tau(n_1) = \sum_{n_1 = d_1 v_1,\, d_1 \le Z} \mu(d_1)\tau(d_1 v_1)$. Since $d_1$ is squarefree,~\eqref{eq:tau-dm} (with $m = v_1$) gives $\tau(d_1 v_1) = \sum_{e \mid (d_1, v_1)} \mu(e)\tau(d_1/e)\tau(v_1/e)$. Setting $u' = d_1 / e$ and $v' = v_1 / e$ yields $n_1 = e^2 u' v'$, $e u' = d_1 \le Z$, and $\mu(d_1)\mu(e) = \mu(e u')\mu(e) = \mu^2(e)\mu(u')\ind_{\gcd(e, u') = 1}$.
+\end{proof}
+
+\begin{lemma}[Divisor-bounded smooth splitting]\label{lem:split-tau}
+Let $0 < \sigma < 1$, $L_{\mathrm{split}} = x^{\sigma/2}$, and let $f$ be a multiplicative function satisfying $|f(d)| \le \tau(d)$ supported either on squarefree integers or on integers whose prime-power divisors $p^a$ ($a \ge 2$) all satisfy $p^a \le L_{\mathrm{split}}$. For any complex weights $\alpha_{d, m}$ with $|\alpha_{d, m}| \le x^{1.5}$, the conclusion of~\cite[Lemma~7.17]{FM2024} holds with the $1$-bounded functions $\beta_j(d_j)$ replaced by the canonical smooth-block functions $f(d_j)\ind_{d_j \in I_j}(P^-(d_j) - \frac{1}{2})^{it_j} P^+(d_j)^{-it_{j-1}}$ (which satisfy $|\beta_j(d_j)| \le \tau(d_j)$), up to an error $O(x^{-85})$.
+\end{lemma}
+
+\begin{proof}
+Decompose $d$ into prime-power atoms $p_1^{a_1} \cdots p_r^{a_r}$ ($p_1 > \dots > p_r$; when $d$ is squarefree each $a_i = 1$) and form blocks $d = d_1 \cdots d_s$ greedily as in~\cite[(7.10)--(7.11)]{FM2024} by adding the largest unused atom until the block exceeds $L_{\mathrm{split}}$. Because every prime-power atom with $a_i \ge 2$ satisfies $p_i^{a_i} \le L_{\mathrm{split}}$, every block satisfies $d_j \le L_{\mathrm{split}}^2 = x^\sigma$, and consecutive blocks satisfy the \emph{strict} inequality $P^-(d_j) > P^+(d_{j+1})$. Hence $d_1, \dots, d_s$ are pairwise coprime and $f(d) = \prod_{j=1}^s f(d_j)$ identically. Separating the $s - 1$ strict inequalities $P^-(d_j) - \frac{1}{2} \ge P^+(d_{j+1})$ by~\cite[Lemma~7.9]{FM2024} verbatim as on~\cite[p.~50]{FM2024} multiplies the Perron truncation error by at most $\tau(d) \ll x^{o(1)}$, turning $O(x^{-90})$ into $O(x^{-85})$ while keeping $|\beta_j(e)| \le |f(e)| \le \tau(e)$.
+\end{proof}
+
+\begin{proposition}[Visible reduction for $H_\tau$]\label{prop:vis-Htau}
+Assume~\eqref{eq:param-range}, $(\mathrm{II}^{\mathrm{struct}}_{\theta, L})$, and $(\mathrm{W})$. For every $A \ge 1$, if $B$ is sufficiently large in terms of $A, \varpi, \theta, L$, then
+\[
+  \sum_{\substack{(u, v) \in \B(Y,\delta) \\ uv \text{ visible}}} w_{u,v}\, H_\tau(uv)
+  \;=\; \sum_{\substack{x < n \le (1+\delta)^2 x \\ n \text{ visible}}} W(n)\, H_\tau(n)
+  \;\ll_{\theta, L, A}\; \frac{X_{\mathrm{tot}}}{(\log x)^A}.
+\]
+\end{proposition}
+
+\begin{proof}
+The term $-2\mu_{\le x^\theta}(n_1)\sum_{p \mid n_2,\, x^L < p \le \sqrt{Y}} 1$ is handled verbatim as in Proposition~\ref{prop:vis-H3}. For the divisor term $\frac{1}{4}\mu_{\le x^\theta}(n_1)\tau(n_1)\tau(n_2)$:
+
+\emph{Case~B ($n_1 < x^\theta$, $n_2$ visible).} Again $\mu_{\le x^\theta}(n_1) = \ind_{n_1 = 1}$, so $n = n_2 = p_1\cdots p_k$ ($k \le \lfloor 1/\theta \rfloor$). On squarefree $n_2$, $\tau(n_2) = 2^k$ is constant for each fixed $k$, and the prime-product proof of Proposition~\ref{prop:vis-H3} applies directly.
+
+\emph{Case~A ($n_1 \ge x^\theta$).} Substitute Lemma~\ref{lem:mu-tau-split} ($Z = x^\theta$). By hypothesis~$(\mathrm{W})$, all terms with $e > (\log x)^C$ (satisfying $e^2 \mid n$) or with some prime power $p^a \mid v'$ ($a \ge 2$) exceeding $L_{\mathrm{split}} = x^{\theta/2}$ contribute $O(X_{\mathrm{tot}} (\log x)^{-A})$ for $C$ large enough. Fix each remaining $e \le (\log x)^C$ outside the sum (at a cost of $(\log x)^C$, absorbed into $B$). Apply Lemma~\ref{lem:split-tau} ($\sigma = \theta$) to $f_1(u') = \ind_{\gcd(u', e) = 1}\,\mu(u')\tau(u')$ (squarefree) and to $f_2(v') = \tau(v')$ (prime-power atoms $\le x^{\theta/2}$). Retaining the fixed factor $e^2 \le (\log x)^{2C} < x^\theta$ inside the factor list $\{e^2, u'_1, \dots, u'_s, v'_1, \dots, v'_q\}$, every factor is $\le x^\theta$ and their total product is $e^2 u' v' = n_1 \ge x^\theta$. Hence a greedy subset $E_0$ has product $m \in [x^\theta, x^{2\theta}) \subseteq [x^\theta, x^L]$, while $\tau(n_2)$ stays inside $k' = n/m$. Removing the $O_\theta(1)$ threshold constraints by~\cite[Lemma~7.9]{FM2024} yields a smooth-block sum of class~(ii) in $(\mathrm{II}^{\mathrm{struct}}_{\theta, L})$, giving $\ll_\theta X_{\mathrm{tot}} (\log x)^{O_\theta(1) - B}$.
+\end{proof}
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{thm:main} and proof of Theorem~\ref{thm:tau}]
+For any $(a_{u,v}), (b_{u,v})$ on $\B(Y, \delta)$ satisfying $(\mathrm{I}^{\mathrm{univ}}_{1/2})$, $(\mathrm{II}^{\mathrm{struct}}_{\theta, L})$, and $(\mathrm{W})$, Lemma~\ref{lem:H3-pointwise} and $a_{u,v} \ge 0$ give
+\begin{align*}
+  \sum_{p,q} a_{p,q}
+  &\;\ge\; \sum_{\text{inv}} a_{u,v} H_3(uv) - O\!\left(\delta^2 \sum_{p,q} b_{p,q}\right) \\
+  &\;=\; \sum_{\text{inv}} b_{u,v} H_3(uv) + \sum_{\text{all}} w_{u,v} H_3(uv) - \sum_{\text{vis}} w_{u,v} H_3(uv) - O\!\left(\delta^2 \sum_{p,q} b_{p,q}\right).
+\end{align*}
+By~\eqref{eq:TI-univ}, $\sum_{\text{all}} w_{u,v} H_3(uv) \ll X_{\mathrm{tot}} (\log x)^{2 - B}$. By Proposition~\ref{prop:vis-H3}, $\sum_{\text{vis}} w_{u,v} H_3(uv) \ll X_{\mathrm{tot}} (\log x)^{-A}$. By~\eqref{eq:gPNT} and Lemma~\ref{lem:H3-pointwise}, $\sum_{\text{inv}} b_{u,v} H_3(uv) = (1 - I_{\mathrm{2D}}(\theta, L) + O(1/B + \delta))\sum_{p,q} b_{p,q}$. Letting $\delta \to 0^+$ (by decomposing $(Y, 2Y]$ into short intervals) and $B \to \infty$ gives $C^-_{\mathrm{2D}}(\theta, \nu) \ge 1 - I_{\mathrm{2D}}(\theta, L)$.
+
+For Theorem~\ref{thm:tau}, Lemma~\ref{lem:Htau-pointwise} gives the exact identity
+\[
+  \sum_{p,q} w_{p,q}
+  \;=\; \sum_{\text{all}} w_{u,v} H_\tau(uv) - \sum_{\text{vis}} w_{u,v} H_\tau(uv)
+  + O\!\left(\big(\delta^2 + (\log Y)^{-A}\big)\sum_{p,q} b_{p,q}\right).
+\]
+The global sum is $O(X_{\mathrm{tot}} (\log x)^{-B+2})$ by $(\mathrm{D}_\theta)$ and $(\mathrm{I}^{\mathrm{univ}}_{1/2})$, while the visible sum is $O(X_{\mathrm{tot}} (\log x)^{-A})$ by Proposition~\ref{prop:vis-Htau}. Part~(b) follows immediately from Proposition~\ref{prop:D-uncond}.
+\end{proof}
+
+%==============================================================================
+\section{Optimal Continuous Primal Construction and Proof of Exact Equality}\label{sec:primal}
+
+To complete the proof of Theorem~\ref{thm:main}, we construct for every small $\delta_0 > 0$ a bounded, piecewise smooth function $f \in \mathcal{F}^{\mathrm{2D}}_\eta$ supported on invisible exponent pairs $(\mathbf{x}; \mathbf{y})$ (satisfying all bivariate Type~I integral equations~\eqref{eq:TI-cont} identically), with $f(\mathbf{x}; \mathbf{y}) \ge -1$ everywhere and $1 + f((1); (1)) \le 1 - I_{\mathrm{2D}}(\theta, L) + O(\delta_0)$. By the two-dimensional analogue of Ford--Maynard~\cite[Theorem~6.3]{FM2024}, this produces a bounded non-negative sequence $a_{u,v} = 1 + w_{u,v}$ on $\B(Y, \delta)$ satisfying $(\mathrm{I}^{\mathrm{biv}}_{1/2})$ and $(\mathrm{II}_{\theta, L})$ (trivially, since $w_{u,v} = 0$ on all visible pairs) with $\sum_{p,q} a_{p,q} \le (1 - I_{\mathrm{2D}}(\theta, L) + O(\delta_0))\sum_{p,q} b_{p,q}$, establishing $C^-_{\mathrm{2D}}(\theta, \nu) \le C^-_{\mathrm{bd,2D}}(\theta, \nu) \le 1 - I_{\mathrm{2D}}(\theta, L)$.
+
+\subsection{2D Type~I equations, fragmentation, and Linnik generating functions}
+In side-normalized coordinates ($\sum x_i = 1$, $\sum y_j = 1$, Type~I cutoff $|\xi| + |\zeta| \le 1$), the continuum analogue of $(\mathrm{I}^{\mathrm{biv}}_{1/2})$ for a bounded symmetric function $f(\mathbf{x}; \mathbf{y})$ supported on invisible pairs with all components $\ge \eta$ is: for all $(\xi; \zeta)$ with $|\xi| + |\zeta| \le 1$,
+\begin{equation}\label{eq:TI-cont}
+  \sum_{r, s \ge 0} \frac{1}{r!\,s!}
+  \int_{\substack{\xi'_1+\dots+\xi'_r = 1 - |\xi| \\ \zeta'_1+\dots+\zeta'_s = 1 - |\zeta|}}
+  \frac{f(\xi, \xi';\; \zeta, \zeta')}{\xi'_1\cdots \xi'_r\,\zeta'_1\cdots \zeta'_s}\,d\xi'\,d\zeta'
+  \;=\; 0.
+\end{equation}
+The fundamental set $R_2$ consists of invisible pairs $(\mathbf{x}; \mathbf{y})$ with $\max_i x_i + \max_j y_j < 1$ (so removing the largest factor on each side leaves a divisor sum $> 1$). Exactly as in~\cite[Theorem~6.4]{FM2024}, $f$ may be prescribed arbitrarily on $R_2$ and extended uniquely outside $R_2$ by the fragmentation relation~\cite[(6.3)]{FM2024} using the truncated Linnik function
+\[
+  L_c(z_1, \dots, z_m) \;:=\; \sum_{j \ge 1} \frac{(-1)^{j+1}}{j}
+  \#\big\{B_1 \sqcup \dots \sqcup B_j = [m] \;:\; B_i \neq \emptyset,\; |z_{B_i}| < c\;\forall i\big\},
+\]
+so that~\eqref{eq:TI-cont} holds identically.
+
+\begin{lemma}[Exact Linnik generating-function evaluations]\label{lem:linnik-gf}
+Let $c > 0$ and $\xi_1, \dots, \xi_k > 0$ satisfy $|\xi| = \xi_1 + \dots + \xi_k < c$.
+\begin{enumerate}
+\item[(i)] For any $x_1 < c$,
+\begin{equation}\label{eq:L-one}
+  (-1)^k\, L_c(x_1,\; \xi_1, \dots, \xi_k)
+  \;=\;
+  \sum_{\substack{S \subseteq [k] \\ \sum_{i \in S} \xi_i < c - x_1}} (-1)^{|S|}.
+\end{equation}
+\item[(ii)] For any $a, x_1 < c$ with $a + x_1 \ge c$,
+\begin{equation}\label{eq:L-two}
+  (-1)^k\, L_c(a, x_1,\; \xi_1, \dots, \xi_k)
+  \;=\;
+  -\sum_{U \sqcup V = [k]}
+  \left(\sum_{\substack{S_a \subseteq U \\ \sum_{i \in S_a} \xi_i < c - a}} (-1)^{|S_a|}\right)
+  \left(\sum_{\substack{S_x \subseteq V \\ \sum_{i \in S_x} \xi_i < c - x_1}} (-1)^{|S_x|}\right).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Recall from~\cite[(5.3)]{FM2024} that $L_c$ is the coefficient of the multilinear monomial in $\log V$, where $V(z) = \sum_{A : |z_A| < c} \prod_{i \in A} z_i$. Working modulo squares $z_i^2 = 0$:
+\begin{enumerate}
+\item[(i)] Since $|\xi| < c$, every subset of $[k]$ has sum $< c$, so $V(z_0, z_1, \dots, z_k) = P(z)\bigl(1 + z_0 B(z)\bigr)$, where $P(z) = \prod_{j=1}^k (1 + z_j)$ and $B(z) = P(z)^{-1}\sum_{S \subseteq [k],\, |\xi_S| < c - x_1} z_S$. Since $z_0^2 = 0$, $[z_0 z_1\cdots z_k]\log V = [z_1\cdots z_k] B(z)$. Expanding $(1 + z_j)^{-1} \equiv 1 - z_j \pmod{z_j^2}$ gives $[z_1\cdots z_k] B(z) = \sum_{|\xi_S| < c - x_1} (-1)^{k - |S|}$, yielding~\eqref{eq:L-one}.
+\item[(ii)] Since $a + x_1 \ge c$, no valid subset contains both $a$ and $x_1$, so $V(z_a, z_x, z) = P(z)\bigl(1 + z_a A(z) + z_x B(z)\bigr)$, where $A(z) = P(z)^{-1}\sum_{|\xi_{S_a}| < c - a} z_{S_a}$. Expanding $\log(1 + z_a A + z_x B) \equiv z_a A + z_x B - z_a z_x A B \pmod{z_a^2, z_x^2}$ gives $[z_a z_x z_1\cdots z_k]\log V = -[z_1\cdots z_k](A B) = -\sum_{U \sqcup V = [k]} ([z_U] A)([z_V] B)$. Multiplying by $(-1)^k = (-1)^{|U|}(-1)^{|V|}$ gives~\eqref{eq:L-two}. \qedhere
+\end{enumerate}
+\end{proof}
+
+\subsection{The exponential smooth-prime kernel \texorpdfstring{$\chi(s) = 1 - e^{-s}$}{chi(s) = 1 - exp(-s)}}
+When one uses a sharp lower cutoff $\xi_i > \varepsilon$, the Buchstab density $\omega(u)$ jumps from $0$ to $1$ at $u = 1$, causing $\int_0^\infty \rho(t)\omega(1+t)\,dt \approx 1.123 > 1$ (overshoot). The following lemma shows that weighting each small prime by $\chi(s) = 1 - e^{-s}$ eliminates this overshoot completely via elementary Laplace inversion.
+
+\begin{lemma}[Exact exponential renewal identities]\label{lem:exp-kernel}
+Let $\chi(s) := 1 - e^{-s}$ for $s > 0$, and define for $u > 0$ and $t \ge 0$ the exponential-weighted Buchstab and Dickman densities:
+\begin{align*}
+  \omega_\chi(u) &\;:=\; \sum_{k=1}^\infty \frac{1}{k!} \int_{\substack{s_1 + \dots + s_k = u \\ s_i > 0}} \prod_{i=1}^k \frac{\chi(s_i)}{s_i}\,ds_1\cdots ds_{k-1}, \\
+  \rho_\chi(t) &\;:=\; 1 + \sum_{k=1}^\infty \frac{(-1)^k}{k!} \int_{\substack{s_1 + \dots + s_k < t \\ s_i > 0}} \prod_{i=1}^k \frac{\chi(s_i)}{s_i}\,ds_1\cdots ds_k.
+\end{align*}
+Then identically:
+\begin{enumerate}
+\item[(i)] $\omega_\chi(u) \equiv 1$ for all $u > 0$, and $\rho_\chi(t) \equiv e^{-t}$ for all $t \ge 0$.
+\item[(ii)] $\Phi_\chi(v) := \int_0^\infty \rho_\chi(t)\,\omega_\chi(v + t)\,dt \equiv 1$ for every $v \ge 0$.
+\item[(iii)] Letting $dM_{\chi, t_0}(w) := \ind_{w < t_0}\, d\rho_\chi(w) = \delta(w) - \ind_{0 < w < t_0} e^{-w}\,dw$, the truncated convolution $F_\chi(u;\, t_0) := \big(dM_{\chi, t_0} * (\delta + \omega_\chi)\big)(u)$ satisfies
+\begin{equation}\label{eq:F-chi}
+  F_\chi(u;\, t_0) \;=\; \delta(u) + e^{-t_0}\,\ind_{u \ge t_0}
+\end{equation}
+(in particular, $F_\chi(u;\, t_0) \equiv 0$ identically for $0 < u < t_0$).
+\item[(iv)] Replacing $\chi(s)$ by the truncated kernel $\chi_{\eta_0}(s) := (1 - e^{-s})\ind_{s \ge \eta_0}$ perturbs $\omega_\chi$, $\rho_\chi$, $\Phi_\chi$, and $F_\chi$ uniformly by $O(\eta_0)$ on compact intervals as $\eta_0 \to 0^+$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For $\operatorname{Re} \lambda > 0$, differentiating $\int_0^\infty \frac{1 - e^{-s}}{s} e^{-\lambda s}\,ds$ with respect to $\lambda$ gives $-\int_0^\infty (1 - e^{-s}) e^{-\lambda s}\,ds = -\frac{1}{\lambda} + \frac{1}{\lambda + 1} = \frac{d}{d\lambda}\ln\frac{\lambda + 1}{\lambda}$, whence $\int_0^\infty \frac{\chi(s)}{s} e^{-\lambda s}\,ds = \ln(1 + \lambda^{-1})$. Exponentiating gives the Laplace transforms
+\[
+  \mathcal{L}[\delta + \omega_\chi](\lambda) = \exp\!\left(+\ln\frac{\lambda + 1}{\lambda}\right) = 1 + \frac{1}{\lambda},
+  \qquad
+  \mathcal{L}[d\rho_\chi](\lambda) = \exp\!\left(-\ln\frac{\lambda + 1}{\lambda}\right) = 1 - \frac{1}{\lambda + 1}.
+\]
+Inverting yields $\omega_\chi(u) \equiv 1$ and $d\rho_\chi(t) = \delta(t) - e^{-t}\,dt$, so $\rho_\chi(t) = 1 - (1 - e^{-t}) = e^{-t}$, proving~(i). Part~(ii) is immediate: $\int_0^\infty e^{-t}\cdot 1\,dt = 1$. For~(iii), for every $u > 0$:
+\begin{align*}
+  F_\chi(u;\, t_0)
+  &\;=\; \omega_\chi(u) - \int_0^{\min(u, t_0)} e^{-w}\,\omega_\chi(u - w)\,dw - e^{-u}\,\ind_{u < t_0} \\
+  &\;=\; 1 - \bigl(1 - e^{-\min(u, t_0)}\bigr) - e^{-u}\,\ind_{u < t_0}
+  \;=\; e^{-t_0}\,\ind_{u \ge t_0}.
+\end{align*}
+For~(iv), $\int_0^{\eta_0} \frac{1 - e^{-s}}{s}\,ds \le \eta_0$, so the Volterra kernels of $\omega_{\chi_{\eta_0}}$ and $\rho_{\chi_{\eta_0}}$ differ from those of $\chi$ by $O(\eta_0)$ in $L^1$.
+\end{proof}
+
+\subsection{Explicit construction of \texorpdfstring{$f \in \mathcal{F}^{\mathrm{2D}}_\eta$}{f in F\_eta\textasciicircum 2D} and proof of exact equality}
+Fix any small $\delta_0 \in (0, \frac{1}{100}(\tilde{\theta} \wedge (\frac{1}{2} - \tilde{L})))$, set $W := \delta_0 / 2$, and choose $\varepsilon > 0$ and $\eta_0 > 0$ so small that $e^{-\delta_0 / (2\varepsilon)} + \eta_0 + \varepsilon / \delta_0 \ll \delta_0^2$. Set $\eta := \eta_0 \varepsilon$. Define the compact shrunk corner
+\[
+  \Delta_{\delta_0}^- \;:=\; \big\{(a, b) \in \R^2 \;:\; \tilde{L} + \delta_0 \le a \le b - \delta_0,\;\; b \le \tfrac{1}{2} - \delta_0,\;\; a + b \ge 1 - \tilde{\theta} + 2\delta_0\big\},
+\]
+and let $\Delta_{\delta_0}^+$ be its reflection under $(a, b) \mapsto (b, a)$. For each $(a, b) \in \Delta_{\delta_0}^-$, define the band of vectors
+\[
+  V_{\varepsilon, W}(a, b)
+  \;:=\;
+  \Big\{\big((a, x_1, \xi_1, \dots, \xi_k);\;\; (b, 1 - b)\big) \;:\;
+  b - W < x_1 < b,\;\; \xi_j \ge \eta,\;\; a + x_1 + |\xi| = 1,\;\; k \ge 1\Big\}.
+\]
+Every vector in $V_{\varepsilon, W}(a, b)$ lies strictly inside $R_2$: indeed $0 < 2\delta_0 \le 1 - a - b < |\xi| < 1 - a - b + W \le \tilde{\theta} - \frac{3}{2}\delta_0 < \tilde{\theta}$ (so no subsum can enter $[\tilde{\theta}, \tilde{L}]$), and $\max(a, x_1) + \max(b, 1-b) = x_1 + (1 - b) < 1$ (since $a \le b - \delta_0 < b - W < x_1 < b < 1/2$).
+
+On $V_{\varepsilon, W}(a, b)$ ($(a, b) \in \Delta_{\delta_0}^-$), define
+\begin{equation}\label{eq:f-primal-def}
+  f\big((a, x_1, \xi_1, \dots, \xi_k);\;\; (b, 1 - b)\big)
+  \;:=\;
+  (1 - 4\delta_0)\,(-1)^{k + 1}\,\frac{b}{1 - a}\prod_{j=1}^k \chi_{\eta_0}\!\left(\frac{\xi_j}{\varepsilon}\right),
+\end{equation}
+define $f$ symmetrically on the reflected bands for $(a, b) \in \Delta_{\delta_0}^+$ (putting the small primes on side~$v$), set $f = 0$ on the remainder of $R_2$, and extend $f$ to all invisible pairs outside $R_2$ by the 2D fragmentation relation~\cite[(6.3)]{FM2024} so that~\eqref{eq:TI-cont} holds identically.
+
+\begin{proposition}[Verification of $f \ge -1$ and primal twin count]\label{prop:primal-check}
+For $\delta_0$ sufficiently small and $\varepsilon, \eta_0$ chosen as above, the function $f$ defined by~\eqref{eq:f-primal-def} belongs to $\mathcal{F}^{\mathrm{2D}}_\eta$, satisfies $f(\mathbf{x}; \mathbf{y}) \ge -1$ for every invisible pair $(\mathbf{x}; \mathbf{y})$, and satisfies
+\begin{equation}\label{eq:primal-twin}
+  1 + f\big((1);\; (1)\big) \;=\; 1 - I_{\mathrm{2D}}(\theta, L) + O(\delta_0).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Since $f$ is supported on the disjoint union of the lower bands ($\Delta_{\delta_0}^-$, small primes only on side~$u$) and upper bands ($\Delta_{\delta_0}^+$, small primes only on side~$v$), we evaluate all coagulations of $z = ((a, x_1, \xi_1, \dots, \xi_k);\; (b, 1-b)) \in V_{\varepsilon, W}(a, b)$ (by symmetry, $\Delta_{\delta_0}^+$ contributes identically on the reflected classes and is disjoint from $\Delta_{\delta_0}^-$ on every class with $\ge 1$ small prime and on $\Delta_{\delta_0}^- \cap \Delta_{\delta_0}^+ = \emptyset$). On side~$u$, the threshold to leave $R_2$ against side~$v = (b, 1-b)$ is $c = 1 - (1-b) = b$.
+
+\emph{0. On $R_2$:} Since $0 \le \chi_{\eta_0} \le 1$ and $b/(1-a) < 1$, we have $|f| \le 1 - 4\delta_0 < 1$.
+
+\emph{1. Coagulating $x_1$ with $\xi' \subseteq \xi$ into $\alpha = x_1 + |\xi'| \in (b, 1 - a]$ (leaving $\ell = |\xi \setminus \xi'|$ small primes $\eta_1, \dots, \eta_\ell$ on side~$u$):}
+By~\eqref{eq:L-one} (with $c = b$), the product $(-1)^{k'} L_b(x_1, \xi')$ separates $\xi' = \xi_S \sqcup \xi_R$ ($|\xi_S| < b - x_1$). Setting $x_1 = b - \varepsilon t$ ($t \in (0, W/\varepsilon)$) and $v = (\alpha - b)/\varepsilon \ge 0$, Lemma~\ref{lem:exp-kernel}(i),(ii),(iv) yields
+\begin{align*}
+  f\big((a, \alpha, \eta_1, \dots, \eta_\ell);\; (b, 1 - b)\big)
+  &\;=\;
+  (1 - 4\delta_0)\,(-1)^{\ell + 1}\,\frac{\alpha}{1 - a} \left(\prod_{i=1}^\ell \chi_{\eta_0}\!\left(\frac{\eta_i}{\varepsilon}\right)\right) \\
+  &\quad\times \int_0^{W/\varepsilon} \frac{b}{b - \varepsilon t}\,\rho_{\chi_{\eta_0}}(t)\,\omega_{\chi_{\eta_0}}(v + t)\,dt \\
+  &\;=\;
+  (1 - 4\delta_0)\,(-1)^{\ell + 1}\,\frac{\alpha}{1 - a} \left(\prod_{i=1}^\ell \chi_{\eta_0}\!\left(\frac{\eta_i}{\varepsilon}\right)\right)\big(1 + O(\delta_0)\big),
+\end{align*}
+because $1 \le \frac{b}{b - \varepsilon t} \le \frac{b}{b - W} = 1 + O(\delta_0)$ and $\Phi_{\chi_{\eta_0}}(v) = 1 + O(\eta_0 + e^{-W/\varepsilon})$.
+\begin{itemize}
+\item When $\ell = 0$ ($\alpha = 1 - a$, i.e.\ $(a, b) \in \Delta_{\delta_0}^-$): $f((a, 1-a); (b, 1-b)) = -(1 - 4\delta_0)(1 + O(\delta_0)) \ge -1$.
+\item When $\ell \ge 1$ ($\alpha < 1 - a$): $|f| \le (1 - 4\delta_0)\frac{\alpha}{1-a}(1 + O(\delta_0)) < 1$.
+\end{itemize}
+(Coagulating $a$ with $\xi'$ instead of $x_1$ can only land in the strip $x_1 \in (b - W, b)$, where $b - a \ge \delta_0$, so~\eqref{eq:L-one} and Lemma~\ref{lem:exp-kernel}(iii) give an exponentially small value $O(e^{-\delta_0/\varepsilon}) \ll \delta_0^2$.)
+
+\emph{2. Coagulating $a$, $x_1$, and $\xi' \subseteq \xi$ into $A = 1 - |\eta|$ (leaving $\ell \ge 0$ small primes $\eta_1, \dots, \eta_\ell$ on side~$u$):}
+By~\eqref{eq:L-two} and Lemma~\ref{lem:exp-kernel}(iii),(iv), the convolution over $\xi' = \xi_U \sqcup \xi_V$ equals $(F_{\chi_{\eta_0}}(\cdot;\, t_a) * F_{\chi_{\eta_0}}(\cdot;\, t_x))(Y_u)$ with $t_a = (b-a)/\varepsilon \ge \delta_0/\varepsilon$, $t_x = (b-x_1)/\varepsilon$, and $Y_u = (A - a - x_1)/\varepsilon$. By~\eqref{eq:F-chi}, $F_\chi(\cdot;\, t_a) = \delta + O(e^{-\delta_0/\varepsilon})$, so the convolution collapses to $\delta(Y_u) + e^{-t_x}\,\ind_{A - a - b \ge 0} + O(\delta_0^2)$. The $k' = 0$ atom $\delta(Y_u)$ ($A = a + x_1$) vanishes identically when $\ell = 0$ (since $k \ge 1$ on $V_{\varepsilon, W}(a, b)$) and contributes $O(W) = O(\delta_0)$ when $\ell \ge 1$ (since $a = A - x_1 \in (A - b, A - b + W)$ has width $W = \delta_0/2$). For the remaining term, integrating $\frac{dx_1}{x_1} = \frac{\varepsilon\,dt_x}{b - \varepsilon t_x}$ against $\frac{1}{\varepsilon}e^{-t_x}$ over $t_x \in (0, W/\varepsilon)$ gives $\frac{1}{b}(1 + O(\delta_0))$, cancelling the $b$ in $\frac{b}{1-a}$, and integrating over $a$ yields
+\begin{align*}
+  f\big((1 - |\eta|, \eta_1, \dots, \eta_\ell);\; (b, 1-b)\big)
+  &\;=\;
+  (1 - 4\delta_0)\,(-1)^\ell\,(1 - |\eta|)\!\left(\prod_{i=1}^\ell \chi_{\eta_0}\!\left(\frac{\eta_i}{\varepsilon}\right)\right) \\
+  &\quad\times
+  \int_{\substack{(a,b) \in \Delta_{\delta_0}^- \\ a \le 1 - |\eta| - b}} \frac{da}{a(1-a)} + O(\delta_0).
+\end{align*}
+For $\ell = 0$ (the $(1,2)$ smooth-free class), both $\Delta_{\delta_0}^-$ and $\Delta_{\delta_0}^+$ contribute with sign $+1$, so $f > 0$. For $\ell \ge 1$, the integral is bounded by $\int_{\tilde{L}}^{1/2} \frac{da}{a(1-a)} = \ln\frac{1-\tilde{L}}{\tilde{L}} < \ln 2 < 0.70$, so $|f| < 0.75 < 1$.
+
+\emph{3. Coagulating $(b, 1-b) \to (1)$ on side~$v$:}
+Because $L_{1/2}(b, 1-b) = -1$ (one step), merging $(b, 1-b)$ simply integrates the corresponding side-$u$ expression against $-\frac{db}{b(1-b)}$:
+\begin{itemize}
+\item On $((a, x_1, \xi);\; (1))$: $b$ ranges only over $(x_1, x_1 + W)$ of width $W = \delta_0/2$, giving $|f| \le 4W = 2\delta_0 \ll 1$.
+\item On $((a, 1-a);\; (1))$ (and partial merges $((a, \alpha, \eta);\; (1))$): for $\ell = 0$ the sign is $(-1)(-1) = +1 > 0$; for $\ell \ge 1$, integrating against $\frac{db}{b(1-b)}$ over $b \in (a, 1/2)$ gives $|f| \le \ln 2 + O(\delta_0) < 0.75 < 1$.
+\item On $((1 - |\eta|, \eta);\; (1))$ ($\ell \ge 1$): $|f| \le I_{\mathrm{2D}}(\theta, L) + O(\delta_0) \le (\ln 2)^2 + O(\delta_0) < 0.50 < 1$.
+\item On $((1);\; (1))$ (prime pairs, $\ell = 0$): summing the disjoint contributions of $\Delta_{\delta_0}^-$ and $\Delta_{\delta_0}^+$ gives
+\[
+  f\big((1);\; (1)\big)
+  \;=\; -(1 - 4\delta_0)\iint_{\Delta_{\delta_0}^- \cup \Delta_{\delta_0}^+} \frac{da\,db}{a(1-a)\,b(1-b)} + O(\delta_0)
+  \;=\; -I_{\mathrm{2D}}(\theta, L) + O(\delta_0),
+\]
+proving~\eqref{eq:primal-twin}. \qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{From continuous functions in \texorpdfstring{$\mathcal{F}^{\mathrm{2D}}_\eta$}{F\_eta\textasciicircum 2D} to discrete balanced-product sequences}
+We now prove the two-dimensional counterpart of Ford--Maynard~\cite[Theorem~6.3]{FM2024}, passing from $f \in \mathcal{F}^{\mathrm{2D}}_\eta$ to an explicit bounded sequence $(a_{u,v})$ on dense balanced pairs $\B(Y, \delta)$ ($b_{u,v} = 1$).
+
+\begin{proposition}[2D primal sequence realization]\label{prop:2d-thm63}
+Let $f \in \mathcal{F}^{\mathrm{2D}}_\eta$ ($0 < \eta < \tilde{\theta}/2$) be bounded, piecewise Lipschitz continuous on finitely many convex polytopes, supported on invisible pairs with all components $\ge \eta$, and satisfy~\eqref{eq:TI-cont} identically. Suppose $f(\mathbf{x}; \mathbf{y}) \ge -1 + \delta_1$ everywhere for some $\delta_1 > 0$. Then for every $B > 0$ and sufficiently small $\varepsilon' > 0$ (in terms of $f, \eta, \delta_1$), for all $Y$ sufficiently large there is a uniformly bounded non-negative sequence $a_{u,v} = 1 + w_{u,v}$ on $\B(Y, \delta)$ ($\delta \le \varepsilon'/10$, $b_{u,v} = 1$, $X_{\mathrm{tot}} = |\B(Y, \delta)| \asymp \delta^2 Y^2$) satisfying $(\mathrm{I}^{\mathrm{biv}}_{1/2})$, unrestricted $(\mathrm{II}_{\theta, L})$, and $(\mathrm{W})$, with
+\[
+  \sum_{p, q} a_{p, q} \;=\; \bigl(1 + f((1); (1)) + O_f(\varepsilon')\bigr)\sum_{p, q} b_{p, q}.
+\]
+\end{proposition}
+
+\begin{proof}
+Fix $\varepsilon' > 0$ sufficiently small and set the boundary buffer
+\[
+  I_{\varepsilon'} \;:=\; [\tilde{\theta} - \varepsilon',\, \tilde{\theta} + \varepsilon']
+  \cup [\tilde{L} - \varepsilon',\, \tilde{L} + \varepsilon']
+  \cup [1 - \varepsilon',\, 1 + \varepsilon'].
+\]
+Define $h$ on $R_2$ by $h(\mathbf{x}; \mathbf{y}) := f(\mathbf{x}; \mathbf{y})\,\ind_{(\mathbf{x}; \mathbf{y}) \text{ has no subsum in } I_{\varepsilon'}}$, and extend $h$ outside $R_2$ by the 2D fragmentation relation~\cite[(6.3)]{FM2024} so that $h \in \mathcal{F}^{\mathrm{2D}}_\eta$ satisfies~\eqref{eq:TI-cont} identically. By the same measure estimate as~\cite[(6.6)]{FM2024} (holding all coordinates fixed except one pair summing to a fixed total inside each fragmented component), the subset of vectors fragmented onto $I_{\varepsilon'}$ has measure $O(\varepsilon')$, whence $|h(\mathbf{x}; \mathbf{y}) - f(\mathbf{x}; \mathbf{y})| \ll_{f,\eta} \varepsilon'$ whenever $(\mathbf{x}; \mathbf{y})$ has no subsum in $I_{\varepsilon'}$, and $h = 0$ otherwise. In particular, for $\varepsilon'$ small enough in terms of $\delta_1$, $h \ge -1$ everywhere, and $h = \sum_{k_1, k_2, j} h_{k_1, k_2, j}$ where each $h_{k_1, k_2, j}$ is Lipschitz continuous on a convex polytope $Q_{k_1, k_2, j} \subseteq [\eta, 1]^{k_1 + k_2}$ ($k_1, k_2 \le 1/\eta$).
+
+Define on $\B(Y, \delta)$:
+\[
+  w_{u,v} \;:=\; \ind_{\mu^2(uv) = 1}\, h\bigl(v(u; Y),\, v(v; Y)\bigr),
+  \qquad a_{u,v} \;:=\; 1 + w_{u,v}.
+\]
+Then $0 \le a_{u,v} \le 1 + \|h\|_\infty = O_f(1)$, and on prime pairs $(p, q) \in \B(Y, \delta)$ one has $w_{p,q} = h((1); (1)) = f((1); (1)) + O_f(\varepsilon')$ (up to $O(\delta)$ from $\log p / \log Y = 1 + O(\delta/\log Y)$).
+
+\emph{Verification of unrestricted $(\mathrm{II}_{\theta, L})$:} If $w_{u,v} \neq 0$, then $(v(u; Y), v(v; Y))$ has no subsum in $[\tilde{\theta} - \varepsilon', \tilde{L} + \varepsilon']$. Since $u, v \in (Y, (1+\delta)Y]$ and $x = Y^2$, every divisor $d \mid uv$ satisfies $\frac{\log d}{\log Y} \notin [\tilde{\theta} - \varepsilon'/2, \tilde{L} + \varepsilon'/2]$ for $Y$ large, hence $d \notin [x^\theta, x^L]$. Thus every summand in~\eqref{eq:TII} vanishes identically for all sequences $\xi_m, \kappa_k$.
+
+\emph{Verification of bivariate Type~I $(\mathrm{I}^{\mathrm{biv}}_{1/2})$:} Fix squarefree coprime $d_1, d_2$ with $d_1 d_2 \le Y$ and intervals $I_1, I_2 \subseteq (Y, (1+\delta)Y]$. If $P^-(d_1 d_2) < Y^\eta$, then $w_{d_1 r_1, d_2 r_2} = 0$ identically by the support of $h$. If $d_1 d_2 > Y^{1 - \varepsilon'}$, then $\frac{\log(d_1 d_2)}{\log Y} \in (1 - \varepsilon', 1] \subseteq I_{\varepsilon'}$, so $w_{d_1 r_1, d_2 r_2} = 0$ identically. Assume therefore $P^-(d_1 d_2) \ge Y^\eta$ and $d_1 d_2 \le Y^{1 - \varepsilon'}$, with $d_1 = p_1\cdots p_{t_1}$ and $d_2 = q_1\cdots q_{t_2}$ ($t_1, t_2 \le 1/\eta$). Write $r_1 = p_{t_1+1}\cdots p_{k_1}$ and $r_2 = q_{t_2+1}\cdots q_{k_2}$ ($k_1 \ge t_1$, $k_2 \ge t_2$, $r_1 \in I_1/d_1$, $r_2 \in I_2/d_2$, $\mu^2(d_1 d_2 r_1 r_2) = 1$). Because $r_1 \ge Y^{\varepsilon'/2}$ or $r_2 \ge Y^{\varepsilon'/2}$ (in fact $r_1 r_2 \ge Y^{1 + \varepsilon'}$), at least one coordinate $p_{k_1}$ or $q_{k_2}$ is $\ge Y^\eta$, and each side has bounded dimension $\le 1/\eta$. Fixing each polytope $Q_{k_1, k_2, j}$ and each mesh ordering of $(p_1, \dots, p_{k_1})$ and $(q_1, \dots, q_{k_2})$, partial summation with the Prime Number Theorem $\pi(T) = \operatorname{li}(T) + O(T e^{-c\sqrt{\log T}})$ applied coordinate by coordinate (exactly as in~\cite[\S 6.2, pp.~32--34]{FM2024}, using Lipschitz continuity of $h_{k_1, k_2, j}$ on $Q_{k_1, k_2, j}$ and $\gcd(r_1, r_2) = 1$ up to $O(Y^{-\eta})$) evaluates the sum over $(r_1, r_2)$ as
+\[
+  \frac{|I_1|\,|I_2|}{d_1 d_2 (\log Y)^2}
+  \left(\sum_{r, s \ge 0} \frac{1}{r!\,s!}
+  \int_{\substack{|\xi'| = 1 - |v(d_1; Y)| \\ |\zeta'| = 1 - |v(d_2; Y)|}}
+  \frac{h(v(d_1;Y), \xi';\; v(d_2;Y), \zeta')}{\prod \xi' \prod \zeta'}\,d\xi'\,d\zeta'
+  + O_{f, \eta, \varepsilon'}\!\left(e^{-c'(\log Y)^{1/5}}\right)\right).
+\]
+By~\eqref{eq:TI-cont}, the integral vanishes identically. Summing the error over all $d_1 d_2 \le Y$ weighted by $\tau^B(d_1 d_2)$ yields $O(X_{\mathrm{tot}} e^{-c''(\log Y)^{1/5}}) \ll_B X_{\mathrm{tot}} (\log x)^{-B}$.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+The lower bound $C^-_{\mathrm{2D}}(\theta, \nu) \ge 1 - I_{\mathrm{2D}}(\theta, L)$ was proved in Section~\ref{sec:visibles}, and $C^-_{\mathrm{2D}} \le C^-_{\mathrm{bd,2D}}$ holds by definition. For the upper bound, note that replacing $(1 - 4\delta_0)$ by $(1 - 5\delta_0)$ in~\eqref{eq:f-primal-def} gives $f \ge -1 + \delta_0/2$ everywhere in Proposition~\ref{prop:primal-check} while changing $f((1); (1))$ only by $O(\delta_0)$. Applying Proposition~\ref{prop:2d-thm63} with $\delta_1 = \delta_0/2$ and letting $\varepsilon' \to 0^+$ and $\delta_0 \to 0^+$ yields $C^-_{\mathrm{bd,2D}}(\theta, \nu) \le 1 - I_{\mathrm{2D}}(\theta, L)$, closing~\eqref{eq:main-eq}.
+\end{proof}
+
+%==============================================================================
+\section{Bilinear Obstruction Diagnostic on \texorpdfstring{$\{X^2 - 1\}$}{\{X\textasciicircum 2 - 1\}}}\label{sec:obstruction}
+
+We now prove Proposition~\ref{prop:obstruction}, illustrating why the structured Type~II hypothesis $(\mathrm{II}^{\mathrm{struct}}_{\theta, L})$ on $\{X^2 - 1\}$ runs directly into an $L^2$ parity wall despite $L > 1/6$ lying strictly below $1/4$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:obstruction}]
+(a) \emph{Cauchy--Schwarz asymmetry and duality on the $p_0 q p$ class.}
+For even $X \in (Y, 2Y]$ ($x = Y^2$), consider a bilinear sum $\sum_{m n = X^2 - 1} \alpha_m \beta_n$ with short variable $n \sim N = x^\beta = Y^{2\beta}$ ($\beta \in [\theta, L] \subset (0, 1/4)$), long variable $m \sim M = x^{1-\beta}$ ($MN = x = Y^2$), and $|\alpha_m|, |\beta_n| \le 1$. Applying Cauchy--Schwarz with the long variable $m \sim M$ outside gives
+\[
+  \left(\sum_{m \sim M} |\alpha_m|^2\right)^{1/2}
+  \left(\sum_{m \sim M} \sum_{\substack{m n_1 = X_1^2 - 1 \\ m n_2 = X_2^2 - 1}} \beta_{n_1}\overline{\beta_{n_2}}\right)^{1/2}.
+\]
+Eliminating $m$ yields the conic $n_2 X_1^2 - n_1 X_2^2 = n_2 - n_1$. Even on the diagonal $n_1 = n_2$ ($X_1 = X_2$), the inner sum has size $\asymp Y$ while the outer sum has size $\asymp M = Y^2 / N$, giving a squared bound $M \cdot Y = Y^3 / N$, which exceeds the target $Y^2$ by the full power factor $M / Y = Y / N = x^{1/2 - \beta}$ (reflecting the sparsity $c = 1/2$ of Proposition~\ref{prop:sparse-false}).
+
+Conversely, putting the short variable $n \sim N$ outside makes the squared diagonal $N \cdot Y \ll Y^2$ strictly admissible (ratio $N/Y = x^{\beta - 1/2} = Y^{2\beta - 1} \ll 1$). Factoring $X^2 - 1 = (X-1)(X+1)$ isolates the visible class $p_0 q p$ (one odd prime $p_0 \in [x^\theta, x^L]$ dividing $X - 1$, its cofactor $q = (X-1)/p_0 \sim Y/p_0$ prime, and $p = X+1 = p_0 q + 2 \sim Y$ prime). Writing $n = p_0 \sim N$ (odd, $N \in [Y^{2\theta}, Y^{2L}]$) and $Q = Y/N$, the sum over $(p_0, q, p)$ with weight $c_n$ on $p_0$ becomes $\sum_{n \sim N,\, 2\nmid n} c_n \big(R(n) - \SG(n) Q\big)$, whose supremum over $\|c\|_{\ell^2} = \sqrt{N}$ is by duality $\big(N \cdot V(Y; N)\big)^{1/2}$. Achieving $o(Y)$ for arbitrary $\ell^2$-bounded weights $c_n$ is therefore equivalent to $V(Y; N) = o(Y^2 / N) = o(V_{\mathrm{main}})$.
+
+(b) \emph{Exact $L^2$ norm of $T_{Q,N}$ and unconditional Bessel bound.}
+Assume $N \le \sqrt{Y/2}$, so that $Q = Y/N \ge 2N$. For any two primes $q_1, q_2 \in (Q, 2Q]$ and integers $n_1, n_2 \in (N, 2N]$, suppose $q_1 n_1 = q_2 n_2$. If $q_1 \neq q_2$, then primality of $q_1$ forces $q_1 \mid n_2$, so $Q < q_1 \le n_2 \le 2N \le Q$, a contradiction. Hence $q_1 = q_2$ and $n_1 = n_2$.
+
+It follows that the columns $\{T_{Q,N} e_n\}_{N < n \le 2N}$ have pairwise disjoint supports in $\ell^2((Y, 4Y])$, and each column has squared Euclidean norm $\sum_{Q < q \le 2Q,\, q \text{ prime}} (\log q)^2$. Therefore
+\[
+  T_{Q,N}^* T_{Q,N} \;=\; \left(\sum_{\substack{Q < q \le 2Q \\ q \text{ prime}}} (\log q)^2\right) I_{\ell^2((N, 2N])},
+\]
+proving~\eqref{eq:op-norm} (with $\sum_{Q < q \le 2Q,\, q \text{ prime}} (\log q)^2 = (1 + o(1)) Q\log Q$ by the Prime Number Theorem). By Parseval on $\R/\Z$, writing $S_Y(\alpha) = \sum_{m \le 4Y} \Lambda(m) e(m\alpha)$ and letting $S_Y^{\Min}(\alpha)$ be its minor-arc restriction (where $\int_{\Min} |S_Y^{\Min}(\alpha)|^2\,d\alpha \le \int_0^1 |S_Y(\alpha)|^2\,d\alpha \sim 4Y\log Y$), the operator norm~\eqref{eq:op-norm} immediately yields
+\begin{align*}
+  V_{\Min}(Y; N)
+  &\;=\;
+  \big\|T_{Q,N}^* (S_2 \Lambda_{\Min})\big\|_{\ell^2}^2
+  \;\le\;
+  \|T_{Q,N}\|_{\ell^2\to\ell^2}^2 \cdot \|\Lambda_{\Min}\|_{\ell^2}^2 \\
+  &\;\le\;
+  (4 + o(1))\, Y Q \log Q \log Y
+  \;\asymp\; V_{\mathrm{main}}\, \log Q \log Y,
+\end{align*}
+with no power loss in $Y$ or $N$.
+
+(c) \emph{Parity saturation and first-moment modulus.}
+For any fixed odd $n \in (N, 2N]$, Selberg's two-dimensional upper bound sieve applied to $(q, qn+2)$ ($Q < q \le 2Q$) at level $Q^\vartheta$ gives
+\[
+  R(n) \;\le\; \left(\frac{2}{\vartheta} + o(1)\right) \SG(n)\, Q.
+\]
+Expanding $V(Y; N) = \sum_{n \sim N,\, 2\nmid n} \bigl(R(n)^2 - 2\SG(n)Q\,R(n) + \SG(n)^2 Q^2\bigr)$: unconditionally ($\vartheta = 1/2$ via Bombieri--Vinogradov for $q \sim Q$), $R(n) \le (4 + o(1))\SG(n)Q$ gives $|R(n) - \SG(n)Q| \le (3 + o(1))\SG(n)Q$, whence $V(Y; N) \le (9 + o(1)) V_{\mathrm{main}}$. Under the full Elliott--Halberstam conjecture ($\vartheta = 1 - \varepsilon$), $0 \le R(n) \le (2 + o(1))\SG(n)Q$, whence $|R(n) - \SG(n)Q| \le (1 + o(1))\SG(n)Q$ and
+\[
+  V(Y; N) \;\le\; (1 + o(1))\, V_{\mathrm{main}}.
+\]
+This bound is saturated precisely by Selberg's parity fake world in which $R(n) = 0$ on half the odd $n$ and $R(n) = 2\SG(n)Q$ on the other half (matching the average $\SG(n)Q$ while giving $|R(n) - \SG(n)Q|^2 = \SG(n)^2 Q^2$ everywhere). Finally, the first moment is
+\[
+  S_1 \;=\; \sum_{\substack{N < n \le 2N \\ 2 \nmid n}} R(n)
+  \;=\; \sum_{Q < q \le 2Q} \Lambda(q) \sum_{\substack{qN < p - 2 \le 2qN \\ p \equiv 2 \pmod q}} \Lambda(p),
+\]
+which requires primes $p \equiv 2 \pmod q$ at modulus $Q = Y/N \in [Y^{2/3-\varepsilon}, Y^{5/6}]$, strictly above Bombieri--Vinogradov ($1/2$), GRH ($1/2$), Bombieri--Friedlander--Iwaniec ($4/7$, \cite{BFI1986}), and Maynard ($3/5$, \cite{Maynard2020}).
+\end{proof}
+
+\begin{remark}[Contrast with additive short-shift averages~\cite{MRT2019}]\label{rem:MRT}
+By Parseval in $n$, $V(Y; N) = \int_0^1 |F(\beta) - F_{\mathrm{main}}(\beta)|^2\,d\beta$ where $F(\beta) = \sum_{n \sim N} R(n) e(n\beta)$. In Matom\"aki--Radziwi\l\l--Tao~\cite{MRT2019}, averaging additive shifts $(p, p+h)$ over $h \le H$ ($H \ge Y^{8/33+\varepsilon}$) inserts the Fej\'er kernel $K_H(\gamma_1 - \gamma_2)$, localizing the circle integral to $|\gamma_1 - \gamma_2| \ll 1/H$. For multiplicative dilations $(q, qn+2)$, the shift $qn$ couples $q$ and $n$ multiplicatively, destroying Fej\'er localization and leaving the full circle variance governed by the dilation operator $T_{Q,N}$.
+\end{remark}
+
+%==============================================================================
+\section{Numerical Verification and Comparison with the 1D Regime}\label{sec:numerics}
+
+All theoretical formulas and identities in Sections~\ref{sec:dual}--\ref{sec:obstruction} were audited numerically by four standalone Python scripts archived with this preprint.
+
+\subsection{Discrete 2D linear program vs.\ closed-form continuum bound and 1D collapse}
+Table~\ref{tab:lp-vs-cont} compares the closed-form $G_1$ dual formula against the exact discrete 2D linear program of~\cite{FM2024} (in both strict and loose discretization conventions, resolutions $n = 30, \dots, 80$) for Series~A2 ($\theta = 0.05,\, L = 0.20$) and Series~B2 ($\theta = 0.10,\, L = 0.20$). Across all 18 LP instances, the 3-term dual matches the LP optimum to $\le 5 \times 10^{-7}$ with $G_2 = 0$ identically, converging cleanly to $1 - I_{\mathrm{2D}}(\theta, L)$ as $n \to \infty$ under both conventions. By contrast, in the 1D control at $\gamma = 1/2$, $\theta = 0.10$, $\theta + \nu = 0.40$ (the exact 1D counterpart of A2), the strict LP gives $C^- = 0.000000$ for every resolution $K \in \{30, \dots, 100\}$ (with $C^-_{\mathrm{bd}} \to 0$), while the loose LP drops monotonically from $0.780612$ ($K = 30$) to $0.017243$ ($K = 100$). At $\theta = 0$, scanning $\nu$ in the 2D LP shows positivity starting at $\nu_0 \approx 0.094$ (reaching $C^- = 1$ at $\nu = 1/6$), compared to $\nu_0 \in [0.1616, 0.1663]$ (reaching $1$ at $\nu = 1/3$) in 1D~\cite[Theorem~2.7]{FM2024}.
+
+\begin{table}[ht]
+\centering
+\caption{Exact agreement between the $3$-term $G_1$ formula and the discrete 2D LP (strict and loose conventions, $|\text{diff}_{\mathrm{LP}}| \le 5 \times 10^{-7}$ in all 18 runs), convergence to $1 - I_{\mathrm{2D}}(\theta, L)$, and comparison with the 1D control at $\gamma = 1/2$, $\theta = 0.10$, $\theta+\nu = 0.40$ (both strict and loose conventions).}
+\label{tab:lp-vs-cont}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Resolution & A2 strict & A2 loose & B2 $(0.10, 0.20)$ & 1D strict & 1D loose \\
+\midrule
+$n = 30$ & $0.941662$ & $0.977698$ & $0.886874$ & $0.000000$ & $0.780612$ \\
+$n = 40$ & $0.936841$ & $0.967324$ & $0.874994$ & $0.000000$ & $0.687288$ \\
+$n = 50$ & $0.933673$ & $0.959731$ & $0.867566$ & $0.000000$ & $0.555666$ \\
+$n = 60$ & $0.931445$ & $0.954095$ & ---        & $0.000000$ & $0.425111$ \\
+$n = 80$ & $0.928531$ & $0.946399$ & ---        & $0.000000$ & $0.200516$ \\
+$n = 100$ & ---       & ---        & ---        & $0.000000$ & $0.017243$ \\
+$n = 1000$ & $0.919732$ & $0.921359$ & $0.837283$ & ---      & --- \\
+\textbf{Continuum $1 - I_{\mathrm{2D}}$} & $\mathbf{0.918914}$ & $\mathbf{0.918914}$ & $\mathbf{0.835598}$ & $\mathbf{0}$ & $\mathbf{\to 0}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Direct verification on real integers \texorpdfstring{$X^2 - 1$}{X\textasciicircum 2 - 1} and primal/visible identities}
+Table~\ref{tab:reals} summarizes direct tests on real even $X$ ($n = X^2 - 1$). Both $H_3$ ($Y = 50{,}000$, $519$ twin primes) and the strictly univariate $H_\tau$ in the short interval $X \in (100{,}000, 105{,}000]$ ($49$ twin primes) exhibit $0$ violations across all squarefree invisible non-twins. In addition:
+\begin{itemize}
+\item On the diagonal band $\B_{H_0}(2000, 0.5)$ with $H_0 = 100$ (\texttt{verifica\_faixa\_e\_polinomio\_v3.py}), the explicit comparison sequence $b_{u,v}$ in~\eqref{eq:b-def} matches $a_{u,v} = \ind_{v = u + 2}$ on total mass ($\sum b / \sum a = 1.0132$, with the $1\%$ boundary excess reflecting $H_0 + 1$ odd integers in $[u - H_0, u + H_0]$), the archimedean half-interval fraction $uv \le Y^2(1 + \delta/2)$ ($0.23639$ vs.\ $0.23600$, compared to the triangular distortion $0.11573$ on the unbanded square), prime-pair count ($20.93$ vs.\ $21$), and shifted-divisor sum $(\mathrm{D}_\theta)$ at $D = 10$ ($-9139.6$ vs.\ $-9232.0$, ratio $0.9900$). Moreover, at $T = 200{,}000$, the explicit main-term integral $2\int_1^T P_{d_1, d_2}(\log t)\,dt$ from~\eqref{eq:P-main} matches $\sum_{u \le T,\, 2\nmid u,\, d_1 \mid u,\, d_2 \mid u+2} \tau(u)\tau(u+2)$ to $4$--$5$ significant digits across all tested moduli: $4{,}182{,}297$ vs.\ $4{,}182{,}398$ (ratio $1.00002$) for $(1,1)$, $1{,}700{,}190$ vs.\ $1{,}700{,}180$ ($0.99999$) for $(3,1)$, $1{,}172{,}636$ vs.\ $1{,}172{,}276$ ($0.99969$) for $(5,1)$, and $481{,}840$ vs.\ $482{,}092$ ($1.00052$) for $(3,5)$.
+\item The Linnik identities~\eqref{eq:L-one}--\eqref{eq:L-two} match the direct definition~\cite[(5.1)]{FM2024} to $0.0 \times 10^{0}$, and for $\eta_0 = 0.01$ the truncated exponential kernel satisfies $\Phi_{\chi_{\eta_0}}(v) \in [0.9908, 0.9997] \le 1$ and $F_{\chi_{\eta_0}}(u; 4) = 0.00000$ for $u \in \{1, 3\}$ and $0.01832 = e^{-4}$ for $u \in \{5, 8\}$, with the primal bound $1 - (1 - 4\delta_0)I_{\mathrm{shrunk}}(\delta_0)$ converging to $1 - I_{\mathrm{2D}}$ within $+0.0017$ (A2) and $+0.0021$ (B2) at $\delta_0 = 2 \times 10^{-4}$.
+\item The Case~A/B visible partition (Lemma~\ref{lem:caseAB}) and the identity~\eqref{eq:mu-tau-id} (Lemma~\ref{lem:mu-tau-split}, tested for all $n_1 < 1500$) hold with $0$ errors.
+\item On real dilated twins $(q, qn+2)$ up to $Y = 10^5$, the empirical variance ratio $V(Y;N)/V_{\mathrm{main}}$ ranges from $0.00385$ ($N = Y^{0.15}$) to $0.0958$ ($N = Y^{0.50}$), matching Poisson heuristics ($0.44$--$1.02\times$ Poisson), while the exact dilation operator norm~\eqref{eq:op-norm} matches numerical singular values to machine precision ($0.0 \times 10^0$).
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\caption{Direct verification of $H_3$, $H_\tau$ (strictly univariate on short interval $X \in (10^5, 1.05\cdot 10^5]$), and the Case~A/B visible partition on real integers $X^2 - 1$.}
+\label{tab:reals}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+$(\theta, L)$ & Twins & $\sum_{\mathrm{twin}} H_\tau$ & Inv.\ SF non-twins & Viol. & Err.\ A/B & Err.\ $\mu$ (Case~B) \\
+\midrule
+$(0.10, 0.20)$ & $49$ & $49.0$ & $49$ ($49$ exact $0$) & $0$ & $0$ & $0$ ($708$ cases) \\
+$(0.05, 0.20)$ & $49$ & $49.0$ & $49$ ($49$ exact $0$) & $0$ & $0$ & $0$ ($994$ cases) \\
+$(0.08, 0.17)$ & $49$ & $49.0$ & $82$ ($82$ exact $0$) & $0$ & $0$ & $0$ ($691$ cases) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Scope and transparency]
+All results in this paper are sieve-theoretic or structural reductions; applying Theorem~\ref{thm:tau} to obtain the Hardy--Littlewood twin-prime asymptotic for $\{X^2 - 1\}$ remains conditional on the open structured bilinear estimate $(\mathrm{II}^{\mathrm{struct}}_{\theta, L})$, where the parity barrier resides. The proofs, numerical verification scripts, and manuscript text were developed with AI assistance and have not yet undergone independent human refereeing.
+\end{remark}
+
+\begin{thebibliography}{99}
+
+\bibitem{Bombieri1976}
+E.~Bombieri, \emph{The asymptotic sieve}, Rend.\ Accad.\ Naz.\ XL (5) \textbf{1/2} (1975/76), 243--269.
+
+\bibitem{BFI1986}
+E.~Bombieri, J.~B.~Friedlander, and H.~Iwaniec, \emph{Primes in arithmetic progressions to large moduli}, Acta Math.\ \textbf{156} (1986), 203--251.
+
+\bibitem{DI1982}
+J.-M.~Deshouillers and H.~Iwaniec, \emph{An additive divisor problem}, J.\ London Math.\ Soc.\ (2) \textbf{26} (1982), 1--14.
+
+\bibitem{DM2026}
+S.~Drappeau and A.~Mounier, \emph{Computing sieve integrals using LattE, and the density of integers with a localized divisor}, arXiv:2606.30428 [math.NT] (2026), 20~pp., \texttt{doi:10.48550/arXiv.2606.30428}.
+
+\bibitem{DFI1995}
+W.~Duke, J.~B.~Friedlander, and H.~Iwaniec, \emph{Equidistribution of roots of a quadratic congruence to prime moduli}, Ann.\ of Math.\ (2) \textbf{141} (1995), 423--441.
+
+\bibitem{Estermann1931}
+T.~Estermann, \emph{\"Uber die Darstellung einer Zahl als Differenz von zwei Produkten}, J.\ Reine Angew.\ Math.\ \textbf{164} (1931), 173--182.
+
+\bibitem{FM2024}
+K.~Ford and J.~Maynard, \emph{On the theory of prime-producing sieves}, arXiv:2407.14368 (2024), 107~pp.
+
+\bibitem{FI2010}
+J.~B.~Friedlander and H.~Iwaniec, \emph{Opera de Cribro}, AMS Colloquium Publications, vol.~57, American Mathematical Society, Providence, RI, 2010.
+
+\bibitem{Harman2007}
+G.~Harman, \emph{Prime-Detecting Sieves}, London Mathematical Society Monographs, vol.~33, Princeton University Press, 2007.
+
+\bibitem{HB1979}
+D.~R.~Heath-Brown, \emph{The fourth power moment of the Riemann zeta-function}, Proc.\ London Math.\ Soc.\ (3) \textbf{38} (1979), 385--422.
+
+\bibitem{Hooley1957}
+C.~Hooley, \emph{An asymptotic formula in the theory of numbers}, Proc.\ London Math.\ Soc.\ (3) \textbf{7} (1957), 396--413.
+
+\bibitem{Li2025}
+R.~Li, \emph{On prime-producing sieves and distribution of $\alpha p - \beta \bmod 1$}, arXiv:2504.13195v3 (2025).
+
+\bibitem{MRT2019}
+K.~Matom\"aki, M.~Radziwi\l\l, and T.~Tao, \emph{Correlations of the von Mangoldt and higher divisor functions I. Long shift ranges}, Proc.\ London Math.\ Soc.\ (3) \textbf{118} (2019), 284--350 (arXiv:1707.01315).
+
+\bibitem{Maynard2020}
+J.~Maynard, \emph{Primes in arithmetic progressions to large moduli I: Fixed residue classes}, Mem.\ Amer.\ Math.\ Soc.\ (arXiv:2006.16944, 2020).
+
+\bibitem{Motohashi1994}
+Y.~Motohashi, \emph{The binary additive divisor problem}, Ann.\ Sci.\ \'Ecole Norm.\ Sup.\ (4) \textbf{27} (1994), 529--572.
+
+\bibitem{Selberg1950}
+A.~Selberg, \emph{The general sieve method and its place in prime number theory}, Proc.\ Internat.\ Congress Math.\ (Cambridge, Mass., 1950), vol.~1, 286--292.
+
+\bibitem{Topacogullari2016}
+B.~Topacogullari, \emph{The shifted convolution of divisor functions}, Q.\ J.\ Math.\ \textbf{67} (2016), 331--363 (arXiv:1506.02608).
+
+\end{thebibliography}
+
+\end{document}
