@@ -5,6 +5,14 @@
 **Preprint:** [`paper/prime_producing_sieves_2d.pdf`](paper/prime_producing_sieves_2d.pdf) (22 pages; LaTeX source [`paper/prime_producing_sieves_2d.tex`](paper/prime_producing_sieves_2d.tex))  
 **MSC 2020:** Primary 11N35, 11N05; Secondary 11N36, 11P32
 
+**Zenodo:** all versions [10.5281/zenodo.25437820](https://doi.org/10.5281/zenodo.25437820) · version `v1.0.0` [10.5281/zenodo.25437821](https://doi.org/10.5281/zenodo.25437821) ([record](https://zenodo.org/records/25437821)).
+
+| Zenodo file | Size (bytes) | md5 | Version |
+| --- | --- | --- | --- |
+| `prime_producing_sieves_2d.pdf` | 698291 | `2950e4ff0b6318aa74b747636afd380d` | `v1.0.0` |
+| `prime_producing_sieves_2d.tex` | 101704 | `5a52be2cd17c2001303999216ffd4ee8` | `v1.0.0` |
+| `prime_producing_sieves_2d_v1.0.0.zip` | 692175 | `6a882731bcfe8932af80ecd77c5524bc` | `v1.0.0` (`git archive` of [`c777c181cca8`](https://github.com/LeonardoArzeno/prime-producing-sieves-2d/tree/c777c181cca888f06b76b3791808c4c98d723a96)) |
+
 ## Overview
 
 This repository accompanies the preprint *"Optimal Two-Dimensional Prime-Producing Sieves on Balanced Products: Exact Continuum Constants, Univariate Collapse, and Shifted Divisor Convolutions"*, extending the prime-producing sieve framework of Ford and Maynard (`arXiv:2407.14368`, 2024) to two-dimensional sequences supported on balanced products $n = uv$ with $u, v \in (Y, (1+\delta)Y]$ ($x = Y^2$), Type I level $\gamma = 1/2$, and Type II range $[x^\theta, x^L]$ in the regime $1/6 < L < 1/4$ and $0 < \theta \le L/2$.
